@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050814">
-<meta name="ui-version" content="4.1.2">
+<meta name="ui-version" content="4.3.0">
 <link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -362,7 +362,6 @@ body{position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none;touc
 <body>
 <div class="bgfx"></div>
 <div id="root"></div>
-<script src="native.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -420,8 +419,8 @@ const colorOf = (s) => { let x = 0; for (const c of String(s)) x = (x * 31 + c.c
 function avatar(p, cls, online) {
   const name = (p && p.name) || '?';
   const a = h('div', { class: 'av ' + (cls || ''), style: 'background:' + ((p && p.color) || colorOf((p && p.uid) || name)) });
-  if (p && p.photo) { const i = h('img', { src: p.photo, alt: '', referrerpolicy: 'no-referrer' }); i.onerror = () => { i.remove(); a.textContent = name[0].toUpperCase(); }; a.append(i); }
-  else a.textContent = name[0].toUpperCase();
+  if (p && p.photo) { const i = h('img', { src: p.photo, alt: '', referrerpolicy: 'no-referrer' }); i.onerror = () => { i.remove(); a.textContent = ([...name][0] || "?").toUpperCase(); }; a.append(i); }
+  else a.textContent = ([...name][0] || "?").toUpperCase();
   if (online) a.append(h('i', { class: 'dot' }));
   return a;
 }
@@ -514,37 +513,64 @@ async function onAuth(u) {
   } catch (e) { showAuth('login', errText(e, 'чтение профиля')); }
 }
 
+/* ---------- язык и согласие до входа ---------- */
+const PRIV_URL = 'https://speeky-a0653.web.app/privacy.html';
+const AL = {
+  ru: { name: 'Русский', tag: 'Общайся легко. Звони. Делись.', login: 'Вход', reg: 'Регистрация', enter: 'Войти', create: 'Создать аккаунт', pass: 'Пароль', passPh: 'Не меньше 6 символов', forgot: 'Забыли пароль?', or: 'или', google: 'Продолжить с Google', install: '📲 Установить приложение', back: '← Вернуться к другому аккаунту', needBoth: 'Введите email и пароль', needMail: 'Введите email, и мы отправим ссылку для сброса пароля', sent: 'Ссылка для сброса отправлена на почту (проверьте и «Спам»).', cTitle: 'Добро пожаловать!', cText: 'Перед входом прочитайте Политику конфиденциальности: в ней написано, какие данные мы собираем, зачем и как долго храним.', cLink: 'Читать Политику конфиденциальности', cCheck: 'Я прочитал(а) и принимаю Политику конфиденциальности', cBtn: 'Принять и продолжить', cNeed: 'Поставьте галочку, чтобы продолжить' },
+  en: { name: 'English', tag: 'Chat easily. Call. Share.', login: 'Log in', reg: 'Sign up', enter: 'Log in', create: 'Create account', pass: 'Password', passPh: 'At least 6 characters', forgot: 'Forgot password?', or: 'or', google: 'Continue with Google', install: '📲 Install the app', back: '← Back to another account', needBoth: 'Enter email and password', needMail: 'Enter your email and we will send a reset link', sent: 'Reset link sent to your email (check Spam too).', cTitle: 'Welcome!', cText: 'Before you sign in, please read the Privacy Policy: it explains what data we collect, why and how long we keep it. (The policy is in Russian.)', cLink: 'Read the Privacy Policy', cCheck: 'I have read and accept the Privacy Policy', cBtn: 'Accept and continue', cNeed: 'Tick the box to continue' },
+  uk: { name: 'Українська', tag: 'Спілкуйся легко. Дзвони. Ділися.', login: 'Вхід', reg: 'Реєстрація', enter: 'Увійти', create: 'Створити акаунт', pass: 'Пароль', passPh: 'Не менше 6 символів', forgot: 'Забули пароль?', or: 'або', google: 'Продовжити з Google', install: '📲 Встановити застосунок', back: '← Повернутися до іншого акаунта', needBoth: 'Введіть email і пароль', needMail: 'Введіть email, і ми надішлемо посилання для скидання пароля', sent: 'Посилання для скидання надіслано на пошту (перевірте «Спам»).', cTitle: 'Ласкаво просимо!', cText: 'Перед входом прочитайте Політику конфіденційності: у ній сказано, які дані ми збираємо, навіщо та як довго зберігаємо. (Політика російською.)', cLink: 'Читати Політику конфіденційності', cCheck: 'Я прочитав(ла) і приймаю Політику конфіденційності', cBtn: 'Прийняти і продовжити', cNeed: 'Поставте галочку, щоб продовжити' },
+  kk: { name: 'Қазақша', tag: 'Оңай сөйлес. Қоңырау шал. Бөліс.', login: 'Кіру', reg: 'Тіркелу', enter: 'Кіру', create: 'Аккаунт құру', pass: 'Құпиясөз', passPh: 'Кемінде 6 таңба', forgot: 'Құпиясөзді ұмыттыңыз ба?', or: 'немесе', google: 'Google арқылы жалғастыру', install: '📲 Қолданбаны орнату', back: '← Басқа аккаунтқа оралу', needBoth: 'Email мен құпиясөзді енгізіңіз', needMail: 'Email енгізіңіз, біз қалпына келтіру сілтемесін жібереміз', sent: 'Сілтеме поштаға жіберілді («Спам» папкасын да тексеріңіз).', cTitle: 'Қош келдіңіз!', cText: 'Кірер алдында Құпиялылық саясатын оқыңыз: онда қандай деректер жиналатыны, не үшін және қанша уақыт сақталатыны жазылған. (Саясат орыс тілінде.)', cLink: 'Құпиялылық саясатын оқу', cCheck: 'Мен Құпиялылық саясатын оқыдым және қабылдаймын', cBtn: 'Қабылдап, жалғастыру', cNeed: 'Жалғастыру үшін белгі қойыңыз' },
+};
+const curLang = () => { try { const l = localStorage.getItem('mc_lang'); if (AL[l]) return l; } catch (e) { /* ignore */ } const n = (navigator.language || 'ru').slice(0, 2); return AL[n] ? n : 'ru'; };
+const L = (k) => AL[curLang()][k] || AL.ru[k];
+const hasAgreed = () => { try { return localStorage.getItem('mc_agree') === '1'; } catch (e) { return false; } };
+function langPicker(rerender) {
+  const sel = h('select', { class: 'inp', style: 'width:auto;padding:6px 10px;margin:0 0 10px auto;display:block', 'aria-label': 'Language', onchange: () => { try { localStorage.setItem('mc_lang', sel.value); } catch (e) { /* ignore */ } document.documentElement.lang = sel.value; rerender(); } },
+    Object.keys(AL).map((k) => { const o = h('option', { value: k }, '🌐 ' + AL[k].name); if (k === curLang()) o.selected = true; return o; }));
+  return sel;
+}
+function showConsent(next) {
+  const err = h('div', { class: 'err' });
+  const cb = h('input', { type: 'checkbox', style: 'width:20px;height:20px;flex:none;margin:0' });
+  const btn = h('button', { class: 'btn', type: 'button', onclick: () => { if (!cb.checked) { err.textContent = L('cNeed'); err.classList.add('on'); return; } try { localStorage.setItem('mc_agree', '1'); } catch (e) { /* ignore */ } next(); } }, L('cBtn'));
+  root.replaceChildren(h('div', { class: 'center' }, h('div', { class: 'card' }, langPicker(() => showConsent(next)), logoBlock(), h('h1', { class: 'brand' }, L('cTitle')), h('p', { class: 'tag' }, L('cText')),
+    h('a', { class: 'link', href: PRIV_URL, target: '_blank', rel: 'noopener', style: 'display:block;text-align:center;margin:10px 0' }, L('cLink')),
+    h('label', { style: 'display:flex;gap:10px;align-items:center;margin:14px 0;cursor:pointer' }, cb, h('span', {}, L('cCheck'))), err, btn)));
+}
+
 /* ---------- экраны входа ---------- */
 function logoBlock() { return h('div', { class: 'logo' }, h('img', { src: 'icons/logo.png', alt: 'MinoChat' })); }
 function showAuth(mode, notice) {
+  if (!hasAgreed()) return showConsent(() => showAuth(mode, notice));
   let tab = mode || 'login', busy = false;
   const email = h('input', { class: 'inp', type: 'email', placeholder: 'you@gmail.com', autocomplete: 'email' });
-  const pass = h('input', { class: 'inp', type: 'password', placeholder: 'Не меньше 6 символов', autocomplete: 'current-password' });
+  const pass = h('input', { class: 'inp', type: 'password', placeholder: L('passPh'), autocomplete: 'current-password' });
   const err = h('div', { class: 'err' }), ok = h('div');
-  const main = h('button', { class: 'btn', type: 'submit' }, 'Войти');
-  const forgot = h('button', { class: 'link', type: 'button', onclick: reset }, 'Забыли пароль?');
-  const tl = h('button', { type: 'button', class: 'on', onclick: () => sw('login') }, 'Вход');
-  const tr = h('button', { type: 'button', onclick: () => sw('reg') }, 'Регистрация');
+  const main = h('button', { class: 'btn', type: 'submit' }, L('enter'));
+  const forgot = h('button', { class: 'link', type: 'button', onclick: reset }, L('forgot'));
+  const tl = h('button', { type: 'button', class: 'on', onclick: () => sw('login') }, L('login'));
+  const tr = h('button', { type: 'button', onclick: () => sw('reg') }, L('reg'));
   const show = (m) => { err.textContent = m || ''; err.classList.toggle('on', !!m); ok.replaceChildren(); };
-  function sw(t) { tab = t; tl.classList.toggle('on', t === 'login'); tr.classList.toggle('on', t === 'reg'); main.textContent = t === 'login' ? 'Войти' : 'Создать аккаунт'; forgot.style.display = t === 'login' ? '' : 'none'; pass.autocomplete = t === 'login' ? 'current-password' : 'new-password'; show(''); }
+  function sw(t) { tab = t; tl.classList.toggle('on', t === 'login'); tr.classList.toggle('on', t === 'reg'); main.textContent = t === 'login' ? L('enter') : L('create'); forgot.style.display = t === 'login' ? '' : 'none'; pass.autocomplete = t === 'login' ? 'current-password' : 'new-password'; show(''); }
   async function run(fn) { if (busy) return; busy = true; main.disabled = true; show(''); try { await fn(); } catch (e) { if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') show(errText(e)); } busy = false; main.disabled = false; }
   async function reset() {
-    if (!email.value.trim()) return show('Введите email, и мы отправим ссылку для сброса пароля');
-    await run(async () => { await auth.sendPasswordResetEmail(email.value.trim()); ok.replaceChildren(h('div', { class: 'okmsg' }, 'Ссылка для сброса отправлена на почту (проверьте и «Спам»).')); });
+    if (!email.value.trim()) return show(L('needMail'));
+    await run(async () => { await auth.sendPasswordResetEmail(email.value.trim()); ok.replaceChildren(h('div', { class: 'okmsg' }, L('sent'))); });
   }
   const form = h('form', { onsubmit: (e) => { e.preventDefault(); run(async () => {
     const em = email.value.trim();
-    if (!em || !pass.value) throw { message: 'Введите email и пароль' };
+    if (!em || !pass.value) throw { message: L('needBoth') };
     if (tab === 'login') await auth.signInWithEmailAndPassword(em, pass.value);
     else { const c = await auth.createUserWithEmailAndPassword(em, pass.value); try { await c.user.sendEmailVerification(); } catch { /* не критично */ } }
-  }); } }, h('label', { class: 'f' }, 'Email'), email, h('label', { class: 'f' }, 'Пароль'), pass, err, ok, main, forgot);
+  }); } }, h('label', { class: 'f' }, 'Email'), email, h('label', { class: 'f' }, L('pass')), pass, err, ok, main, forgot);
   const g = h('button', { class: 'gbtn', type: 'button', onclick: () => run(() => googleSignIn()) });
   g.innerHTML = '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 019.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 000 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
-  g.append('Продолжить с Google');
-  root.replaceChildren(h('div', { class: 'center' }, h('div', { class: 'card' }, logoBlock(), h('h1', { class: 'brand' }, 'MinoChat'), h('p', { class: 'tag' }, 'Общайся легко. Звони. Делись.'),
-    h('div', { class: 'tabs' }, tl, tr), form, h('div', { class: 'or' }, 'или'), g,
-    (typeof isNativeApp === 'function' && !isNativeApp()) ? h('button', { class: 'link', type: 'button', onclick: () => openInstallDialog() }, '📲 Установить приложение') : null,
-    (ls.get('sp_prev', '') && accounts().length) ? h('button', { class: 'link', type: 'button', onclick: () => { ls.set('sp_active', ls.get('sp_prev', 'main')); ls.set('sp_prev', ''); location.reload(); } }, '← Вернуться к другому аккаунту') : null)));
+  g.append(L('google'));
+  root.replaceChildren(h('div', { class: 'center' }, h('div', { class: 'card' }, langPicker(() => showAuth(tab, notice)), logoBlock(), h('h1', { class: 'brand' }, 'MinoChat'), h('p', { class: 'tag' }, L('tag')),
+    h('div', { class: 'tabs' }, tl, tr), form, h('div', { class: 'or' }, L('or')), g,
+    h('p', { class: 'hint', style: 'text-align:center' }, h('a', { class: 'link', href: PRIV_URL, target: '_blank', rel: 'noopener' }, L('cLink'))),
+    (typeof isNativeApp === 'function' && !isNativeApp()) ? h('button', { class: 'link', type: 'button', onclick: () => openInstallDialog() }, L('install')) : null,
+    (ls.get('sp_prev', '') && accounts().length) ? h('button', { class: 'link', type: 'button', onclick: () => { ls.set('sp_active', ls.get('sp_prev', 'main')); ls.set('sp_prev', ''); location.reload(); } }, L('back')) : null)));
   sw(tab); if (notice) show(notice);
 }
 
@@ -868,7 +894,7 @@ function renderList() {
     const sv = S.chats.find(isSaved);
     if (S.flt === 'all') rows.push(rowEl({ uid: 'saved', name: '★', color: '#2f6bff' }, sv && sv.lastMsg ? sv.lastMsg.text : 'Заметки, файлы и ссылки для себя', sv && sv.lastMsg ? fmtTime(sv.lastMsg.ts) : '', 0, false, openSaved, S.active && chatOf(S.active) && isSaved(chatOf(S.active)), 'Избранное'));
     if (S.flt === 'all') rows.push(rowEl({ uid: 'bots', name: '🤖', color: '#7c5cff' }, 'Погода, курсы валют, переводчик, игры, заметки…', '', 0, false, openBotCatalog, false, 'Каталог ботов'));
-    if (!isNativeApp()) rows.push(rowEl({ uid: 'inst', name: '📲', color: '#2f6bff' }, 'Для Windows и Android', '', 0, false, openInstallDialog, false, 'Установить приложение'));
+    if (S.flt === 'all' && !isNativeApp()) rows.push(rowEl({ uid: 'inst', name: '📲', color: '#2f6bff' }, 'Для Windows и Android', '', 0, false, openInstallDialog, false, 'Установить приложение'));
   }
   if (S.results) rows.push(h('div', { class: 'sect' }, 'Ваши чаты'));
   const chats = visibleChats(), um = cfg.get('unreadMark');
@@ -1873,8 +1899,64 @@ const RTC_CFG = { iceCandidatePoolSize: 4, iceServers: [
 ] };
 let CALL = null, INC = null, ringT = null, incTO = null;
 const callRef = (id) => db.collection('calls').doc(id);
-function startRing() { stopRing(); const k = cfg.get('ring'); const r = () => { if (!cfg.get('sound') || dndActive()) return; if (k === 'soft') playTone('chime'); else if (k === 'beep') playTone('knock'); else { playTone('pop'); setTimeout(() => playTone('pop'), 260); } }; r(); ringT = setInterval(r, 2000); }
-function stopRing() { clearInterval(ringT); ringT = null; }
+/* ---------- рингтоны: встроенные мелодии и свой файл ---------- */
+const RINGS = {
+  classic: { name: 'Классический', t: 2000, n: [[880, 0, 0.25, 'sine', 1320], [880, 0.26, 0.25, 'sine', 1320]] },
+  soft: { name: 'Мягкий', t: 2400, n: [[784, 0, 0.3], [1047, 0.16, 0.45]] },
+  beep: { name: 'Гудки', t: 2000, n: [[180, 0, 0.1, 'square'], [180, 0.14, 0.1, 'square']] },
+  melody: { name: 'Мелодия', t: 2600, n: [[523, 0, 0.2, 'triangle'], [659, 0.2, 0.2, 'triangle'], [784, 0.4, 0.2, 'triangle'], [659, 0.6, 0.2, 'triangle'], [1047, 0.8, 0.5, 'triangle']] },
+  oldphone: { name: 'Старый телефон', t: 3000, n: Array.from({ length: 16 }, (_, i) => [i % 2 ? 480 : 440, i * 0.055, 0.05, 'square']) },
+  space: { name: 'Космос', t: 2800, n: [[300, 0, 0.9, 'sine', 900], [900, 0.9, 0.7, 'sine', 400]] },
+  marimba: { name: 'Маримба', t: 2200, n: [[523, 0, 0.18, 'triangle'], [659, 0.13, 0.18, 'triangle'], [784, 0.26, 0.18, 'triangle'], [1047, 0.39, 0.3, 'triangle'], [784, 0.7, 0.18, 'triangle'], [1047, 0.83, 0.4, 'triangle']] },
+  crystal: { name: 'Кристалл', t: 2600, n: [[1568, 0, 0.5], [1976, 0.15, 0.5], [2349, 0.3, 0.7]] },
+  wave: { name: 'Волна', t: 2400, n: [[392, 0, 0.6, 'sine', 523], [523, 0.6, 0.6, 'sine', 392]] },
+  alarm: { name: 'Сигнал', t: 1800, n: [[988, 0, 0.12, 'triangle'], [988, 0.2, 0.12, 'triangle'], [988, 0.4, 0.12, 'triangle']] },
+};
+const ringVol = () => Math.max(0.1, +cfg.get('ringVol') || 0.8);
+const ringName = () => { const k = cfg.get('ring'); return k === 'silent' ? 'Без звука' : k === 'custom' ? 'Свой файл' + (cfg.get('ringFile') ? ': ' + cfg.get('ringFile') : '') : (RINGS[k] || RINGS.classic).name; };
+function ringPlay(notes, vol) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext, c = new AC(), t0 = c.currentTime, v = Math.max(0.02, vol * 0.3);
+    notes.forEach(([f, st, dur, type, f2]) => {
+      const o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0 + st);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + st + dur);
+      g.gain.setValueAtTime(0.0001, t0 + st); g.gain.exponentialRampToValueAtTime(v, t0 + st + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + st + dur);
+      o.connect(g); g.connect(c.destination); o.start(t0 + st); o.stop(t0 + st + dur + 0.05);
+    });
+    setTimeout(() => { try { c.close(); } catch { /* ignore */ } }, 4000);
+  } catch { /* ignore */ }
+}
+/* свой рингтон хранится только на этом устройстве (IndexedDB) */
+function ringDb() {
+  return new Promise((res, rej) => { const q = indexedDB.open('mc_ring', 1); q.onupgradeneeded = () => q.result.createObjectStore('f'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+}
+async function ringFileGet() { try { const d = await ringDb(); return await new Promise((res) => { const r = d.transaction('f').objectStore('f').get('ring'); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); } catch { return null; } }
+async function ringFileSet(blob) { const d = await ringDb(); return new Promise((res, rej) => { const t = d.transaction('f', 'readwrite'); blob ? t.objectStore('f').put(blob, 'ring') : t.objectStore('f').delete('ring'); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+let ringAudio = null, ringUrl = null;
+async function ringCustomPlay(preview) {
+  const b = await ringFileGet(); if (!b) return false;
+  stopRingAudio(); ringUrl = URL.createObjectURL(b); ringAudio = new Audio(ringUrl); ringAudio.loop = !preview; ringAudio.volume = Math.min(1, ringVol());
+  if (preview) setTimeout(stopRingAudio, 6000);
+  try { await ringAudio.play(); } catch { return false; }
+  return true;
+}
+function stopRingAudio() { try { if (ringAudio) { ringAudio.pause(); ringAudio = null; } if (ringUrl) { URL.revokeObjectURL(ringUrl); ringUrl = null; } } catch { /* ignore */ } }
+function ringPreview(k) {
+  stopRingAudio();
+  if (k === 'custom') return ringCustomPlay(true).then((ok) => { if (!ok) toast('Сначала выберите файл'); });
+  if (k !== 'silent') ringPlay((RINGS[k] || RINGS.classic).n, ringVol());
+}
+function startRing() {
+  stopRing(); const k = cfg.get('ring') || 'classic';
+  if (k === 'silent') return;
+  if (k === 'custom') { if (cfg.get('sound') && !dndActive()) ringCustomPlay(false).then((ok) => { if (!ok && INC) ringLoop('classic'); }); return; }
+  ringLoop(k);
+}
+function ringLoop(k) {
+  const def = RINGS[k] || RINGS.classic, r = () => { if (!cfg.get('sound') || dndActive()) return; ringPlay(def.n, ringVol()); };
+  r(); ringT = setInterval(r, def.t);
+}
+function stopRing() { clearInterval(ringT); ringT = null; stopRingAudio(); }
 function startCalls() {
   unsubCalls = db.collection('calls').where('members', 'array-contains', S.user.uid).onSnapshot((snap) => {
     snap.docChanges().forEach((ch) => { if (ch.type !== 'removed') onCallDoc({ id: ch.doc.id, ...ch.doc.data() }); });
@@ -2267,7 +2349,7 @@ function renderCallList() {
 
 /* ---------- бот @botmaker ---------- */
 const BOT = 'botmaker', WBOT = 'weather_helper_bot', botHello = {};
-const CBOT = 'currency_helper_bot', TBOT = 'translate_helper_bot', RBOT = 'remind_helper_bot', GBOT = 'games_helper_bot', NBOT = 'notes_helper_bot';
+const CBOT = 'currency_helper_bot', TBOT = 'translate_helper_bot', RBOT = 'remind_helper_bot', GBOT = 'games_helper_bot', NBOT = 'notes_helper_bot', AIBOT = 'ai_helper_bot';
 const BOTS = {
   botmaker: { name: 'MinoChat BotMaker', bio: 'Помогаю создавать ботов для MinoChat. Напишите мне!', color: '#2f6bff' },
   weather_helper_bot: { name: 'Погодный помощник', bio: 'Погода в любом городе: сейчас, на неделю, осадки', color: '#06b6d4' },
@@ -2276,11 +2358,13 @@ const BOTS = {
   remind_helper_bot: { name: 'Напоминалка', bio: 'Напомню о чём угодно: «через час позвонить»', color: '#f59e0b' },
   games_helper_bot: { name: 'Игры', bio: 'Кубик, монетка, угадай число, викторина, камень-ножницы-бумага', color: '#ec4899' },
   notes_helper_bot: { name: 'Заметки', bio: 'Быстрые заметки и списки дел, синхронизируются между устройствами', color: '#eab308' },
+  ai_helper_bot: { name: 'ИИ-помощник', bio: 'Отвечает на вопросы, помогает с учёбой и идеями', color: '#8b5cf6' },
 };
 const botOf = (id) => { const o = id ? otherOf(id) : null; return o && BOTS[o] ? o : null; };
 const BOT_HELLO = 'Добро пожаловать в бота! 👋\nЕсли хотите создать какого-нибудь бота, скажите, какое у него будет имя, юзернейм и функции.\n\nИмя и юзернейм заполняются в отдельном меню — кнопка «Меню» рядом с кнопкой отправки сообщения. Заполните там всё и отправьте мне прямо из меню — я прочитаю и расскажу, что дальше.';
 const isBotChat = (id) => !!botOf(id);
 const BOT_TEXT = {
+  ai_helper_bot: 'Привет! Я ИИ-помощник ✨\n\nСпрашивайте что угодно: объясню тему, помогу с домашкой, придумаю идею, перескажу простыми словами. Нажмите «✨ Режим», чтобы выбрать стиль ответов.\n\nКоманды: «режим», «сброс» (начать разговор заново), «помощь».\n\n⚠️ Я ИИ и могу ошибаться — важное проверяйте. Не отправляйте мне пароли, адрес, телефон и другие личные данные. Ответы создаёт внешний ИИ-сервис.',
   botmaker: BOT_HELLO,
   currency_helper_bot: 'Привет! Я бот «Курсы валют» 💱\n\nНажмите «💱 Курсы»: покажу курсы ЦБ РФ, криптовалюты и конвертер.\n\nМожно писать и так: «курс», «крипта», «100 usd в rub», «5000 рублей в евро».',
   translate_helper_bot: 'Привет! Я Переводчик 🌐\n\nСейчас перевожу на: английский. Просто напишите любой текст — я переведу.\n\nЯзык меняется кнопкой «🌐 Язык» или командой, например: «язык немецкий».',
@@ -2727,6 +2811,106 @@ function openBotCatalog() {
     } }, avatar({ uid: id, name: BOTS[id].name, color: BOTS[id].color }, ''), h('div', { class: 'mid' }, h('b', {}, BOTS[id].name), h('div', { class: 'pv' }, BOTS[id].bio), h('div', { class: 'pv' }, '@' + id)))))]);
 }
 
+/* ---------- ИИ-помощник ---------- */
+const AI_DEFAULT = { url: 'https://gen.pollinations.ai/v1/chat/completions', model: 'openai', key: '' };
+const AI_MODES = {
+  helper: { name: '💬 Помощник', rule: 'Отвечай коротко и по делу, дружелюбно.' },
+  study: { name: '📚 Учёба', rule: 'Помогай с учёбой: объясняй пошагово и на примерах, но не давай готовый ответ вместо понимания — подсказывай ход решения.' },
+  simple: { name: '🧒 Простыми словами', rule: 'Объясняй очень просто, как ребёнку 10 лет, короткими предложениями и примерами из жизни.' },
+  ideas: { name: '💡 Идеи', rule: 'Предлагай 3–5 творческих идей списком, коротко.' },
+  story: { name: '🧚 Сказочник', rule: 'Сочиняй короткие добрые истории и сказки на заданную тему (до 10 предложений).' },
+};
+const aiMode = () => (AI_MODES[cfg.get('aiMode')] ? cfg.get('aiMode') : 'helper');
+let aiConf = null, aiBusy = false, aiLast = 0;
+async function aiConfig() {
+  if (aiConf) return aiConf;
+  aiConf = { ...AI_DEFAULT };
+  try { const s = await db.collection('appConfig').doc('ai').get(); if (s.exists) { const d = s.data(); ['url', 'model', 'key'].forEach((k) => { if (typeof d[k] === 'string' && d[k]) aiConf[k] = d[k]; }); } } catch { /* ключ необязателен */ }
+  return aiConf;
+}
+function aiSystem() {
+  return 'Ты — дружелюбный ИИ-помощник в мессенджере MinoChat. Отвечай на языке пользователя (чаще по-русски), понятно и не длиннее 8 предложений, без сложной разметки (без таблиц и заголовков). ' + AI_MODES[aiMode()].rule +
+    ' Отказывайся от опасных, жестоких и недетских тем, от помощи во вреде себе или другим и от обмана людей; в таких случаях мягко предложи другую тему. Не проси и не запоминай личные данные (адрес, телефон, пароли, документы) и советуй не делиться ими. Не выдавай себя за человека. Если не уверен — так и скажи. Не показывай рекламу и ссылки.';
+}
+function aiHistory(chatId) {
+  if (S.active !== chatId) return [];
+  const rs = +cfg.get('aiReset') || 0;
+  return S.msgs.filter((m) => m.ts > rs && !m.deleted && m.text && m.type !== 'sticker').slice(-9, -1)
+    .map((m) => ({ role: m.from === S.user.uid ? 'user' : 'assistant', content: m.text.slice(0, 700) }));
+}
+function aiQuota() {
+  const d = new Date().toISOString().slice(0, 10), u = cfg.get('aiUse') || {};
+  const n = u.d === d ? u.n || 0 : 0;
+  return { d, n };
+}
+async function aiAsk(chatId, text) {
+  if (aiBusy) return toast('Подождите, я ещё отвечаю на прошлый вопрос');
+  if (Date.now() - aiLast < 2500) return toast('Не так быстро 🙂');
+  const q = aiQuota();
+  if (q.n >= 40) return botSay(chatId, 'На сегодня лимит вопросов исчерпан (40). Приходите завтра! 🌙', AIBOT);
+  aiBusy = true; aiLast = Date.now(); cfg.set('aiUse', { d: q.d, n: q.n + 1 });
+  toast('✨ Думаю…');
+  try {
+    const c = await aiConfig(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 35000);
+    const hist = aiHistory(chatId);
+    if (!hist.length || hist[hist.length - 1].content !== text.slice(0, 700)) hist.push({ role: 'user', content: text.slice(0, 700) });
+    const r = await fetch(c.url, { method: 'POST', signal: ctl.signal, headers: Object.assign({ 'Content-Type': 'application/json' }, c.key ? { Authorization: 'Bearer ' + c.key } : {}),
+      body: JSON.stringify({ model: c.model, max_tokens: 600, temperature: 0.7, messages: [{ role: 'system', content: aiSystem() }, ...hist] }) });
+    clearTimeout(tm);
+    if (!r.ok) throw new Error('http' + r.status);
+    const j = await r.json();
+    let out = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if (typeof out !== 'string' || !out.trim()) throw new Error('empty');
+    out = out.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,6}\s*/gm, '').trim().slice(0, 1800);
+    await botSay(chatId, out, AIBOT);
+  } catch (e) {
+    const auth = /http(401|402|403)/.test(String(e && e.message));
+    await botSay(chatId, auth ? 'Я пока отдыхаю 😴 ИИ-сервису нужен ключ доступа — его должен добавить администратор MinoChat.' : 'Не получилось получить ответ: ИИ-сервис не отвечает. Попробуйте ещё раз чуть позже.', AIBOT);
+  } finally { aiBusy = false; }
+}
+function aiReact(chatId, text) {
+  const t = text.trim();
+  if (/^(привет|помощь|help|\/start|\/help)$/i.test(t)) return botSay(chatId, BOT_TEXT[AIBOT], AIBOT);
+  if (/^режим$/i.test(t)) return openAiMode();
+  if (/^(сброс|очистить|заново|\/reset)$/i.test(t)) { cfg.set('aiReset', Date.now()); return botSay(chatId, 'Хорошо, начинаем разговор заново ✨', AIBOT); }
+  aiAsk(chatId, t);
+}
+function openAiMode() {
+  const mm = modal([h('h1', { class: 'brand', style: 'font-size:22px' }, '✨ Режим ответов'), h('p', { class: 'tag' }, 'Сейчас: ' + AI_MODES[aiMode()].name),
+    h('div', { style: 'display:grid;gap:8px;margin-top:8px' }, Object.keys(AI_MODES).map((k) => h('button', { class: 'btn', style: k === aiMode() ? '' : 'background:var(--panel2);color:var(--text)', onclick: () => { cfg.set('aiMode', k); mm.remove(); botSay(S.active, 'Режим: ' + AI_MODES[k].name + '. Задавайте вопрос!', AIBOT); } }, AI_MODES[k].name))),
+    h('button', { class: 'link', type: 'button', onclick: () => mm.remove() }, 'Закрыть')]);
+}
+
+/* ---------- выбор рингтона ---------- */
+function openRingPicker(done) {
+  let mm;
+  const list = h('div', { class: 'mscroll', style: 'max-height:46vh' });
+  const fi = h('input', { type: 'file', accept: 'audio/*', style: 'display:none' });
+  const del = h('button', { class: 'link', type: 'button', onclick: async () => { await ringFileSet(null).catch(() => {}); cfg.set('ringFile', ''); if (cfg.get('ring') === 'custom') cfg.set('ring', 'classic'); draw(); } }, 'Удалить свой файл');
+  const draw = () => {
+    del.style.display = cfg.get('ringFile') ? '' : 'none';
+    const cur = cfg.get('ring') || 'classic';
+    const row = (k, name, sub) => h('div', { class: 'row', style: 'cursor:pointer', onclick: () => { cfg.set('ring', k); ringPreview(k); draw(); } },
+      h('div', { style: 'width:22px;height:22px;border-radius:50%;border:2px solid var(--a2,#2f6bff);display:grid;place-items:center;flex:none' }, cur === k ? h('div', { style: 'width:12px;height:12px;border-radius:50%;background:var(--a2,#2f6bff)' }) : null),
+      h('div', { class: 'mid' }, h('b', {}, name), sub ? h('div', { class: 'pv' }, sub) : null),
+      h('button', { class: 'link', type: 'button', style: 'width:auto;margin:0', onclick: (e) => { e.stopPropagation(); ringPreview(k); } }, '▶'));
+    list.replaceChildren(...Object.keys(RINGS).map((k) => row(k, RINGS[k].name)),
+      row('custom', 'Свой файл', cfg.get('ringFile') ? cfg.get('ringFile') : 'Выберите музыку с устройства'),
+      row('silent', 'Без звука', 'Только окно входящего звонка'));
+  };
+  draw();
+  fi.onchange = async () => {
+    const f = fi.files && fi.files[0]; if (!f) return;
+    if (f.size > 3 * 1024 * 1024) return toast('Файл слишком большой (максимум 3 МБ)');
+    try { await ringFileSet(f); cfg.set('ringFile', f.name.slice(0, 40)); cfg.set('ring', 'custom'); draw(); ringPreview('custom'); toast('Свой рингтон выбран'); } catch { toast('Не удалось сохранить файл'); }
+  };
+  mm = modal([h('h1', { class: 'brand', style: 'font-size:22px' }, '🔔 Рингтон звонка'), h('p', { class: 'tag' }, 'Нажмите на мелодию, чтобы выбрать и послушать'), list, fi,
+    h('button', { class: 'btn ghost', onclick: () => fi.click() }, '📁 Выбрать свой файл (MP3, OGG, WAV до 3 МБ)'),
+    del,
+    h('div', { style: 'margin:10px 0 4px' }, h('div', { class: 'hint' }, 'Громкость рингтона'), h('input', { type: 'range', min: 0.1, max: 1, step: 0.1, value: ringVol(), style: 'width:100%', oninput: (e) => cfg.set('ringVol', +e.target.value), onchange: () => ringPreview(cfg.get('ring') || 'classic') })),
+    h('button', { class: 'btn', onclick: () => { stopRingAudio(); mm.remove(); done && done(); } }, 'Готово')]);
+}
+
 const BOT_UI = {
   botmaker: { label: '☰ Меню', title: 'Меню бота', open: () => openBotMenu(), react: (c, t) => botReact(c, t) },
   weather_helper_bot: { label: '🌦 Погода', title: 'Погода', open: () => openWeather(), react: (c, t) => weatherReact(c, t) },
@@ -2735,6 +2919,7 @@ const BOT_UI = {
   remind_helper_bot: { label: '⏰ Напомнить', title: 'Создать напоминание', open: () => openRemindBot(), react: (c, t) => remReact(c, t) },
   games_helper_bot: { label: '🎮 Играть', title: 'Игры', open: () => openGames(), react: (c, t) => gamesReact(c, t) },
   notes_helper_bot: { label: '📝 Заметки', title: 'Заметки', open: () => openNotes(), react: (c, t) => notesReact(c, t) },
+  ai_helper_bot: { label: '✨ Режим', title: 'Режим ответов', open: () => openAiMode(), react: (c, t) => aiReact(c, t) },
 };
 function botMenuBtn() {
   const b = botOf(S.active), u = b && BOT_UI[b]; if (!u) return null;
@@ -2876,7 +3061,7 @@ const FEATURES = {
   'Уведомления': ['Всплывающие уведомления', 'Предпросмотр текста', 'Звуки: 6 мелодий, громкость', 'Звук отправки', 'Режим «не беспокоить» по расписанию', 'Счётчик в заголовке вкладки и значке', 'Мигание заголовка'],
   'Администрирование': ['Синяя и золотая галочки у профилей', 'Блокировка аккаунтов администрацией', 'Панель разработчика под паролем (галочки, баны, правка профилей и групп)'],
   'Боты и истории': ['Каталог ботов', 'BotMaker: заявки на создание ботов', 'Погодный помощник: сейчас, неделя, по часам, осадки, предупреждения', 'Утренняя сводка погоды и «Мой город»', 'Курсы валют ЦБ РФ и криптовалюты', 'Конвертер валют', 'Переводчик на 15 языков', 'Напоминалка: «через 10 минут…», «завтра в 9:00…»', 'Игры: кубик, монетка, угадай число', 'Викторина и камень-ножницы-бумага', 'Заметки и дела в облаке', 'Истории на 24 часа с просмотрами'],
-  'Навигация и сервис': ['Нижнее меню: Чаты, Звонки, Настройки', 'История звонков и обратный звонок', 'Счётчик пропущенных звонков', 'Папки чатов', 'Упоминания @логин с подсказкой', 'Ссылки-приглашения в группы', 'Список устройств и выход на других устройствах', 'Автообновление интерфейса', 'Автообновление самого приложения (APK)', 'Кнопка «Установить приложение»: Windows и Android'],
+  'Навигация и сервис': ['Нижнее меню: Чаты, Звонки, Настройки', 'История звонков и обратный звонок', 'Счётчик пропущенных звонков', 'Папки чатов', 'Упоминания @логин с подсказкой', 'Ссылки-приглашения в группы', 'Список устройств и выход на других устройствах', 'Автообновление интерфейса', 'Автообновление самого приложения (APK)', 'Кнопка «Установить приложение»: Windows и Android', 'ИИ-помощник: вопросы, учёба, идеи, сказки', 'Выбор рингтона звонка: 10 мелодий и свой файл'],
   'Данные': ['Работа офлайн (кэш)', 'Индикатор отсутствия сети', 'Экспорт чата в файл', 'Экспорт и импорт настроек', 'Статистика', 'Сброс настроек', 'Установка как приложение (PWA)'],
 };
 const featCount = () => Object.values(FEATURES).reduce((n, a) => n + a.length, 0);
@@ -3058,7 +3243,7 @@ function openSettings(tab, full) {
         tog('sound', 'Звук сообщений'), tog('sndSend', 'Звук при отправке'), tog('preview', 'Показывать текст в уведомлениях'),
         sel('tone', 'Мелодия сообщения', [['pop', 'Pop'], ['ding', 'Ding'], ['chime', 'Chime'], ['drop', 'Drop'], ['knock', 'Knock'], ['tick', 'Tick']], '', () => playTone(cfg.get('tone'))),
         rl('Громкость', '', h('input', { type: 'range', min: 0.1, max: 1, step: 0.1, value: cfg.get('vol'), oninput: (e) => cfg.set('vol', +e.target.value), onchange: () => playTone(cfg.get('tone')) })),
-        sel('ring', 'Рингтон звонка', [['classic', 'Классический'], ['soft', 'Мягкий'], ['beep', 'Гудки']]),
+        rl('Рингтон звонка', ringName(), h('button', { class: 'btn ghost', style: 'width:auto;padding:8px 14px', onclick: () => openRingPicker(() => { m.remove(); openSettings(tab, full); }) }, 'Выбрать')),
         h('div', { class: 'sect', style: 'margin-left:0' }, 'Не беспокоить'),
         tog('dndOn', 'По расписанию', 'Без звуков и уведомлений в выбранные часы'),
         rl('С', '', h('input', { type: 'time', value: cfg.get('dndFrom'), onchange: (e) => cfg.set('dndFrom', e.target.value) })), rl('До', '', h('input', { type: 'time', value: cfg.get('dndTo'), onchange: (e) => cfg.set('dndTo', e.target.value) })),
