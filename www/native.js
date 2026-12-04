@@ -30,15 +30,24 @@
 (function () {
   const C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
-  const CU = C.Plugins && C.Plugins.CapacitorUpdater;
-  if (!CU) return;
+  let tries = 0;
+  (function wait() { const CU = C.Plugins && C.Plugins.CapacitorUpdater; if (CU) return init(CU); if (++tries < 60) setTimeout(wait, 150); })();
+  function init(CU) {
+  // СРАЗУ сообщаем плагину, что интерфейс запустился: иначе через несколько секунд он откатит обновление и оно будет качаться по кругу
+  try { CU.notifyAppReady(); } catch { /* ignore */ }
   const BASE = 'https://speeky-a0653.web.app';
   const num = (v) => String(v).split('.').reduce((a, x) => a * 1000 + (parseInt(x, 10) || 0), 0);
   const cur = () => { const m = document.querySelector('meta[name=ui-version]'); return m ? m.content : '0.0.0'; };
   let busy = false;
   const say = (t) => { try { if (typeof toast === 'function') toast(t); } catch { /* ignore */ } };
   async function apply(j) {
-    if (busy) return; busy = true;
+    if (busy) return;
+    // защита от бесконечного скачивания: одну и ту же версию пробуем не больше 3 раз
+    let tr = 0; const key = 'mc_upd_try_' + j.version;
+    try { tr = +localStorage.getItem(key) || 0; } catch { /* ignore */ }
+    if (tr >= 3) return;
+    try { localStorage.setItem(key, String(tr + 1)); } catch { /* ignore */ }
+    busy = true;
     try {
       say('Скачиваю обновление ' + j.version + '…');
       const b = await CU.download({ url: BASE + '/' + j.zip.replace(/^\//, ''), version: j.version, checksum: j.checksum || '' });
@@ -53,11 +62,10 @@
       const j = await r.json(); if (num(j.version) > num(cur())) apply(j);
     } catch { /* нет сети */ }
   }
-  // сообщаем плагину, что новая версия запустилась нормально (иначе он откатит обновление)
-  try { CU.notifyAppReady(); } catch { /* ignore */ }
   setTimeout(check, 4000);
   try { const A = C.Plugins.App; if (A) A.addListener('appStateChange', (s) => { if (s && s.isActive) setTimeout(check, 1500); }); } catch { /* ignore */ }
   setInterval(check, 30 * 60 * 1000);
+  }
 })();
 
 /* ---------- автообновление самого приложения (APK) ---------- */
@@ -87,4 +95,23 @@
   setTimeout(check, 7000);
   try { const A = C.Plugins.App; if (A) A.addListener('appStateChange', (s) => { if (s && s.isActive) setTimeout(check, 2000); }); } catch { /* ignore */ }
   setInterval(check, 30 * 60 * 1000);
+})();
+
+/* ---------- push (FCM): токен устройства и открытие из уведомления/звонка ---------- */
+(function () {
+  const C = window.Capacitor, P = window.MCPush;
+  if (!C || !P) return;
+  window.mcPushToken = function () { try { return P.token() || ''; } catch (e) { return ''; } };
+  window.mcFullScreenOk = function () { try { return P.fullScreenOk(); } catch (e) { return true; } };
+  window.mcAllowFullScreen = function () { try { P.allowFullScreen(); } catch (e) {} };
+  window.mcClearCall = function () { try { P.clearCall(); } catch (e) {} };
+  function pull() {
+    let s = ''; try { s = P.pending(); } catch (e) {}
+    if (!s) return;
+    let o; try { o = JSON.parse(s); } catch (e) { return; }
+    if (typeof window.onMcPush === 'function') window.onMcPush(o); else window.__mcPending = o;
+  }
+  window.__mcPush = pull;
+  setTimeout(pull, 1500);
+  try { C.Plugins.App.addListener('resume', () => setTimeout(pull, 300)); } catch (e) {}
 })();

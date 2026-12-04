@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050814">
-<meta name="ui-version" content="4.3.0">
+<meta name="ui-version" content="4.9.1">
 <link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -190,7 +190,7 @@ mark{background:rgba(255,200,40,.45);color:inherit;border-radius:4px;padding:0 1
 .nbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nbtn:hover{background:var(--panel2)}.nbtn.on{color:var(--a1);background:linear-gradient(135deg,rgba(47,107,255,.2),rgba(39,196,255,.1))}
 .nbtn .nbb{position:absolute;top:0;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 5px;border-radius:9px;background:#ff4d6d;color:#fff;font-size:11px;font-style:normal;font-weight:800;display:grid;place-items:center;box-shadow:0 0 10px rgba(255,77,109,.6)}
-.app[data-tab=calls] .search,.app[data-tab=calls] .chips{display:none}
+.app[data-tab=calls] .search,.app[data-tab=calls] .chips,.app[data-tab=contacts] .search,.app[data-tab=contacts] .chips,.app[data-tab=contacts] .stories{display:none}.ctfind{display:block;width:100%;text-align:left;padding:14px 16px;color:var(--a1)}.ctfind .mxt b{color:var(--a1)}
 .callhead{display:flex;justify-content:space-between;align-items:center}
 .callrow{cursor:pointer}.callrow .miss{color:#ff5d73}
 .cb2{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--a1);transition:.2s}.cb2:hover{background:var(--panel2)}
@@ -354,6 +354,112 @@ body{position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none;touc
 .dev .urow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.dev .urow .nm{flex:1;min-width:0}.dev .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .dev .ban{color:var(--danger)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v4.4: стиль «как в MAX» (можно вернуть старый: Настройки → Оформление → Стиль) ===== */
+html[data-ui=max]:not([data-glass=on])[data-theme=dark]{--bg:#0c0c10;--panel:#141419;--panel2:#1d1d24;--line:rgba(255,255,255,.07);--text:#f4f4f8;--muted:#8d8d99;--them:#25252e;--shadow:0 14px 44px rgba(0,0,0,.55)}
+html[data-ui=max]:not([data-glass=on])[data-amoled=on]{--bg:#000;--panel:#070709;--panel2:#131318;--them:#1a1a21}
+html[data-ui=max]:not([data-glass=on])[data-theme=light]{--bg:#f2f2f7;--panel:#fff;--panel2:#eeeef4;--line:rgba(0,0,0,.08);--text:#14141a;--muted:#7b7b88;--them:#fff;--shadow:0 12px 36px rgba(30,20,80,.16)}
+html[data-ui=max]:not([data-glass=on]) .bgfx{background:radial-gradient(720px 420px at 50% -12%,rgba(115,87,255,.18),transparent 66%)}
+html[data-ui=max]:not([data-glass=on]) .side{background:var(--bg);backdrop-filter:none}
+html[data-ui=max]:not([data-glass=on]) .me{padding:16px 16px 6px}
+html[data-ui=max]:not([data-glass=on]) .me .nm b{font-size:19px;font-weight:800}
+html[data-ui=max]:not([data-glass=on]) .ib{width:40px;height:40px;border-radius:50%;background:none;border:0;box-shadow:none;color:var(--text)}
+html[data-ui=max]:not([data-glass=on]) .ib:hover{background:var(--panel2);box-shadow:none}
+html[data-ui=max]:not([data-glass=on]) .ib svg{filter:none;stroke-width:2}
+html[data-ui=max]:not([data-glass=on]) .me .ib:last-child{background:linear-gradient(135deg,#6f50ff,#8f62ff);color:#fff;box-shadow:0 6px 18px rgba(115,87,255,.45)}
+html[data-ui=max]:not([data-glass=on]) .search .inp{border:0;background:var(--panel2);border-radius:14px;padding-top:12px;padding-bottom:12px}
+html[data-ui=max]:not([data-glass=on]) .search .inp:focus{box-shadow:0 0 0 2px rgba(115,87,255,.5)}
+html[data-ui=max]:not([data-glass=on]) .chips{gap:6px}
+html[data-ui=max]:not([data-glass=on]) .chip2{background:var(--panel2);border:0;box-shadow:none;border-radius:16px;padding:7px 14px;font-weight:600;color:var(--muted)}
+html[data-ui=max]:not([data-glass=on]) .chip2:hover{box-shadow:none}
+html[data-ui=max]:not([data-glass=on]) .chip2.on{background:rgba(115,87,255,.22);color:#b8a6ff;box-shadow:none}
+html[data-ui=max]:not([data-glass=on]) .list{padding:2px 0 8px}
+html[data-ui=max]:not([data-glass=on]) .row{border-radius:0;padding:11px 16px;gap:14px;animation:none}
+html[data-ui=max]:not([data-glass=on]) .row:hover{background:var(--panel2)}
+html[data-ui=max]:not([data-glass=on]) .row.on{background:var(--panel2)}
+html[data-ui=max]:not([data-glass=on]) .row b{font-size:16px;font-weight:700}
+html[data-ui=max]:not([data-glass=on]) .row .pv{font-size:14.5px}
+html[data-ui=max]:not([data-glass=on]) .row .badge{background:#7357ff;box-shadow:none}
+html[data-ui=max]:not([data-glass=on]) .av{width:54px;height:54px}.av.sm{width:36px;height:36px}
+html[data-ui=max]:not([data-glass=on]) .dot{border-color:var(--bg)}
+html[data-ui=max]:not([data-glass=on]) .navbar{background:var(--bg);border-top:1px solid var(--line);backdrop-filter:none;padding-top:6px}
+html[data-ui=max]:not([data-glass=on]) .nbtn{border-radius:12px;font-weight:600;font-size:11px;color:var(--muted)}
+html[data-ui=max]:not([data-glass=on]) .nbtn svg{width:24px;height:24px}
+html[data-ui=max]:not([data-glass=on]) .nbtn.on{background:none;color:#8f72ff}
+html[data-ui=max]:not([data-glass=on]) .nbtn .nbb{background:#7357ff;box-shadow:none}
+html[data-ui=max]:not([data-glass=on]) .head{background:var(--bg);backdrop-filter:none;border-bottom:1px solid var(--line)}
+html[data-ui=max]:not([data-glass=on]) .pane{background:var(--bg)}
+html[data-ui=max]:not([data-glass=on]) .bub{border-radius:18px;padding:9px 13px 7px}
+html[data-ui=max]:not([data-glass=on]) .me .bub{background:linear-gradient(135deg,#6b4cff,#8d5fff);box-shadow:none;border-bottom-right-radius:6px}
+html[data-ui=max]:not([data-glass=on]) .them .bub{background:var(--them);border-bottom-left-radius:6px}
+html[data-ui=max]:not([data-glass=on])[data-theme=light] .them .bub{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html[data-ui=max]:not([data-glass=on]) .rx button.mine{border-color:#8f72ff;background:rgba(115,87,255,.2)}
+html[data-ui=max]:not([data-glass=on]) .rp{border-left-color:#a78bff}
+html[data-ui=max]:not([data-glass=on]) .day{background:rgba(255,255,255,.07);color:var(--muted)}
+html[data-ui=max]:not([data-glass=on])[data-wall=aurora] .msgs{background:radial-gradient(600px 400px at 85% 8%,rgba(115,87,255,.13),transparent 60%),radial-gradient(520px 380px at 8% 92%,rgba(160,110,255,.09),transparent 60%)}
+html[data-ui=max]:not([data-glass=on]) .bar{padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+html[data-ui=max]:not([data-glass=on]) .comp{background:var(--panel2);border:0;box-shadow:none;border-radius:26px}
+html[data-ui=max]:not([data-glass=on]) .send{background:linear-gradient(135deg,#6f50ff,#8f62ff);box-shadow:0 6px 16px rgba(115,87,255,.45)}
+html[data-ui=max]:not([data-glass=on]) .send:before{display:none}
+html[data-ui=max]:not([data-glass=on]) .btn{background:linear-gradient(135deg,#6f50ff,#8f62ff);box-shadow:0 10px 24px rgba(115,87,255,.4);border-radius:14px}
+html[data-ui=max]:not([data-glass=on]) .btn:before{display:none}
+html[data-ui=max]:not([data-glass=on]) .btn.ghost{background:var(--panel2);box-shadow:none}
+html[data-ui=max]:not([data-glass=on]) .tabs{background:var(--panel2)}
+html[data-ui=max]:not([data-glass=on]) .tabs button.on{background:linear-gradient(135deg,#6f50ff,#8f62ff);box-shadow:none}
+html[data-ui=max]:not([data-glass=on]) h1.brand{background:linear-gradient(135deg,#8f72ff,#c3a8ff);-webkit-background-clip:text;background-clip:text}
+html[data-ui=max]:not([data-glass=on]) .logo{box-shadow:0 14px 40px rgba(115,87,255,.5)}
+html[data-ui=max]:not([data-glass=on]) .inp{background:var(--panel2);border-color:transparent}
+html[data-ui=max]:not([data-glass=on]) .inp:focus{border-color:#8f72ff;box-shadow:0 0 0 3px rgba(115,87,255,.25)}
+html[data-ui=max]:not([data-glass=on]) .link{color:#a78bff}
+html[data-ui=max]:not([data-glass=on]) .card{background:var(--panel);border-radius:26px}
+html[data-ui=max]:not([data-glass=on]) .modal .card{background:var(--panel)}
+html[data-ui=max]:not([data-glass=on]) .sw{background:var(--panel2);border:0;border-radius:16px;padding:14px 16px;margin-bottom:8px}
+html[data-ui=max]:not([data-glass=on]) .sw input{accent-color:#7357ff}
+html[data-ui=max]:not([data-glass=on]) .sect{color:var(--muted);letter-spacing:.06em}
+html[data-ui=max]:not([data-glass=on]) .menu,html[data-ui=max]:not([data-glass=on]) .emo{background:var(--panel2);border-color:var(--line)}
+html[data-ui=max]:not([data-glass=on]) .emo .tb button.on,html[data-ui=max]:not([data-glass=on]) .instgo{background:#7357ff}
+html[data-ui=max]:not([data-glass=on]) .nb{background:rgba(115,87,255,.16);border-color:transparent}
+html[data-ui=max]:not([data-glass=on]) .nb .nyes{background:#7357ff}
+html[data-ui=max]:not([data-glass=on]) .fab{background:linear-gradient(135deg,#6f50ff,#8f62ff);box-shadow:0 8px 22px rgba(115,87,255,.5)}
+html[data-ui=max]:not([data-glass=on]) .cb2{color:#a78bff}
+
+/* ===== настройки как в MAX ===== */
+.setm.mx{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);width:min(100%,520px);background:var(--bg)}
+.setm.mx.full{width:100%;max-width:none;height:100%;border-radius:0}
+.setm.mx .body{padding:4px 16px 30px;overflow:auto;width:100%;max-width:560px;margin:0 auto}
+.setm.mx h2{display:none}
+.shead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;text-align:center;border:0;background:var(--bg)}
+.shead b{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shead .ib{border-radius:50%;background:none;border:0;box-shadow:none;color:var(--text)}
+.shead .mxi svg,.mxrow .mxi svg{width:22px;height:22px}
+.mxprof{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin:4px 0 12px;border-radius:18px;background:var(--panel2);text-align:left}
+.mxprof .av{width:56px;height:56px}
+.mxt{flex:1;min-width:0;display:block}.mxt b{display:block;font-size:17px}.mxt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.mxgrp{background:var(--panel2);border-radius:18px;overflow:hidden;margin:0 0 12px}
+.mxrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.mxrow:last-child{border-bottom:0}.mxrow:active,.mxprof:active{background:rgba(255,255,255,.05)}
+.mxrow .mxi{color:var(--muted);display:grid}.mxch{color:var(--muted);font-size:22px;font-style:normal;line-height:1}
+.mxgrp .rl{padding:13px 16px;border-bottom:1px solid var(--line)}.mxgrp .rl:last-child{border-bottom:0}
+.setm.mx .rl input[type=checkbox]{-webkit-appearance:none;appearance:none;width:48px;height:28px;border-radius:14px;background:#3b3b46;position:relative;transition:.2s;flex:none;cursor:pointer;accent-color:initial}
+.setm.mx .rl input[type=checkbox]:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.setm.mx .rl input[type=checkbox]:checked{background:#2f7cff}.setm.mx .rl input[type=checkbox]:checked:after{left:23px}
+.setm.mx .sect{margin:16px 6px 6px;font-size:12px;letter-spacing:.05em}
+.setm.mx .rl select,.setm.mx .rl input[type=time],.setm.mx .rl input[type=date]{background:var(--bg);border:0}
+.setm.mx .btn.ghost{margin-top:10px}
+
+/* ===== v4.9: остальные экраны в стиле MAX ===== */
+html[data-ui=max]:not([data-glass=on]) .modal{background:rgba(0,0,0,.62)}
+html[data-ui=max]:not([data-glass=on]) .modal .card{border-radius:26px;border:0;background:var(--panel);box-shadow:var(--shadow)}
+html[data-ui=max]:not([data-glass=on]) .modal .card h3,html[data-ui=max]:not([data-glass=on]) .modal .card h2{font-weight:800}
+html[data-ui=max]:not([data-glass=on]) .head .av{width:42px;height:42px}.head b{font-size:16.5px;font-weight:700}
+html[data-ui=max]:not([data-glass=on]) .sm2{background:var(--panel2);border:0;border-radius:12px}
+html[data-ui=max]:not([data-glass=on]) .urow{padding:10px 6px;border-radius:14px}.urow:hover{background:var(--panel2)}
+html[data-ui=max]:not([data-glass=on]) .toast{background:var(--panel2);border:0;border-radius:14px;box-shadow:var(--shadow)}
+html[data-ui=max]:not([data-glass=on]) .pinbar{background:var(--panel2);border-left:3px solid #8f72ff}
+html[data-ui=max]:not([data-glass=on]) .rx button{background:var(--panel2);border:0;border-radius:12px}
+html[data-ui=max]:not([data-glass=on]) .fcard,html[data-ui=max]:not([data-glass=on]) .poll{background:var(--panel2);border:0;border-radius:16px}
+html[data-ui=max]:not([data-glass=on]) .callbox{background:radial-gradient(900px 600px at 50% 0,#3d2ba8,#0c0c10)}
+@media(max-width:700px){html[data-ui=max]:not([data-glass=on]) .modal:not(.full){align-items:end;padding:0}html[data-ui=max]:not([data-glass=on]) .modal:not(.full) .card{width:100%;max-width:none;border-radius:26px 26px 0 0;animation:sheet .28s both}@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -362,6 +468,7 @@ body{position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none;touc
 <body>
 <div class="bgfx"></div>
 <div id="root"></div>
+<script src="native.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -514,7 +621,7 @@ async function onAuth(u) {
 }
 
 /* ---------- язык и согласие до входа ---------- */
-const PRIV_URL = 'https://speeky-a0653.web.app/privacy.html';
+const PRIV_URL = 'https://speeky-a0653.web.app/privacy.html', STORE_URL = 'https://speeky-a0653.web.app/store.html';
 const AL = {
   ru: { name: 'Русский', tag: 'Общайся легко. Звони. Делись.', login: 'Вход', reg: 'Регистрация', enter: 'Войти', create: 'Создать аккаунт', pass: 'Пароль', passPh: 'Не меньше 6 символов', forgot: 'Забыли пароль?', or: 'или', google: 'Продолжить с Google', install: '📲 Установить приложение', back: '← Вернуться к другому аккаунту', needBoth: 'Введите email и пароль', needMail: 'Введите email, и мы отправим ссылку для сброса пароля', sent: 'Ссылка для сброса отправлена на почту (проверьте и «Спам»).', cTitle: 'Добро пожаловать!', cText: 'Перед входом прочитайте Политику конфиденциальности: в ней написано, какие данные мы собираем, зачем и как долго храним.', cLink: 'Читать Политику конфиденциальности', cCheck: 'Я прочитал(а) и принимаю Политику конфиденциальности', cBtn: 'Принять и продолжить', cNeed: 'Поставьте галочку, чтобы продолжить' },
   en: { name: 'English', tag: 'Chat easily. Call. Share.', login: 'Log in', reg: 'Sign up', enter: 'Log in', create: 'Create account', pass: 'Password', passPh: 'At least 6 characters', forgot: 'Forgot password?', or: 'or', google: 'Continue with Google', install: '📲 Install the app', back: '← Back to another account', needBoth: 'Enter email and password', needMail: 'Enter your email and we will send a reset link', sent: 'Reset link sent to your email (check Spam too).', cTitle: 'Welcome!', cText: 'Before you sign in, please read the Privacy Policy: it explains what data we collect, why and how long we keep it. (The policy is in Russian.)', cLink: 'Read the Privacy Policy', cCheck: 'I have read and accept the Privacy Policy', cBtn: 'Accept and continue', cNeed: 'Tick the box to continue' },
@@ -611,9 +718,9 @@ async function claimProfile(u, name, username) {
    MinoChat - ядро: настройки, оформление, звуки, список чатов, открытие чата
    ===================================================================== */
 const DEF = {
-  theme: 'dark', acc: 'neon', accCustom: '#2f6bff', wall: 'aurora', fs: 'm', bub: 'round', compact: false, glass: false, glassBlur: 26, glassAlpha: 18, anim: true, h12: false,
+  theme: 'dark', ui: 'max', acc: 'max', accCustom: '#2f6bff', wall: 'aurora', fs: 'm', bub: 'round', compact: false, glass: false, glassBlur: 26, glassAlpha: 18, anim: true, h12: false,
   sendEnter: true, sound: true, tone: 'pop', vol: 0.6, sndSend: true, preview: true, dndOn: false, dndFrom: '23:00', dndTo: '07:00', dndUntil: 0,
-  hideSeen: false, noRead: false, lockMin: 0, ring: 'classic', filter: 'all', sort: 'time',
+  hideSeen: false, noRead: false, lockMin: 0, ring: 'bigbad', filter: 'all', sort: 'time',
   qr: ['Привет!', 'Скоро отвечу', 'Позвони мне, пожалуйста', 'Спасибо!', 'Ок'], recentEmoji: [], recentStick: [],
   nick: {}, archived: [], unreadMark: [], hiddenChats: {}, cleared: {}, hiddenMsgs: {}, mute: {}, expChat: {}, reminders: [],
   stats: { sent: 0, chars: 0, photos: 0, files: 0, voice: 0, calls: 0 }, pin: '', pinSalt: '',
@@ -633,7 +740,7 @@ const cfg = {
 
 /* ---------- оформление ---------- */
 const ACC = {
-  neon: ['#2f6bff', '#27c4ff', '#2457e6', '#1795d6'], violet: ['#7c5cff', '#ec4899', '#6d4cf5', '#c13fb0'], ocean: ['#2563eb', '#06b6d4', '#2563eb', '#0891b2'],
+  max: ['#7357ff', '#9b6bff', '#6b4cff', '#8d5fff'], neon: ['#2f6bff', '#27c4ff', '#2457e6', '#1795d6'], violet: ['#7c5cff', '#ec4899', '#6d4cf5', '#c13fb0'], ocean: ['#2563eb', '#06b6d4', '#2563eb', '#0891b2'],
   green: ['#10b981', '#84cc16', '#059669', '#65a30d'], sunset: ['#f97316', '#ef4444', '#ea580c', '#dc2626'], rose: ['#ec4899', '#f43f5e', '#db2777', '#e11d48'],
   gold: ['#f59e0b', '#fde047', '#d97706', '#ca8a04'], mono: ['#64748b', '#94a3b8', '#475569', '#64748b'],
 };
@@ -654,7 +761,7 @@ function applyAccent() {
     const c = /^#[0-9a-f]{6}$/i.test(cfg.get('accCustom')) ? cfg.get('accCustom') : '#2f6bff', [hh, ss, ll] = hexToHsl(c);
     P = [c, hslToHex((hh + 40) % 360, ss, Math.min(70, ll + 8)), hslToHex(hh, ss, Math.max(25, ll - 8)), hslToHex((hh + 40) % 360, ss, Math.max(30, ll - 5))];
   }
-  P = P || ACC.neon; const st = document.documentElement.style;
+  P = P || ACC.max; const st = document.documentElement.style;
   st.setProperty('--a1', P[0]); st.setProperty('--a2', P[1]); st.setProperty('--grad', `linear-gradient(135deg,${P[0]},${P[1]})`); st.setProperty('--me', `linear-gradient(135deg,${P[2]},${P[3]})`);
 }
 function applyTheme() {
@@ -662,10 +769,10 @@ function applyTheme() {
   if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (t === 'amoled') { t = 'dark'; am = true; }
   r.setAttribute('data-theme', t); r.setAttribute('data-amoled', am ? 'on' : 'off');
-  r.dataset.wall = cfg.get('wall'); r.dataset.bub = cfg.get('bub'); r.dataset.compact = cfg.get('compact') ? 'on' : 'off'; r.dataset.anim = cfg.get('anim') ? 'on' : 'off'; r.setAttribute('data-glass', cfg.get('glass') ? 'on' : 'off'); r.style.setProperty('--gb', cfg.get('glassBlur') + 'px'); r.style.setProperty('--ga', String(cfg.get('glassAlpha') / 100));
+  r.dataset.ui = cfg.get('ui') === 'classic' ? 'classic' : 'max'; r.dataset.wall = cfg.get('wall'); r.dataset.bub = cfg.get('bub'); r.dataset.compact = cfg.get('compact') ? 'on' : 'off'; r.dataset.anim = cfg.get('anim') ? 'on' : 'off'; r.setAttribute('data-glass', cfg.get('glass') ? 'on' : 'off'); r.style.setProperty('--gb', cfg.get('glassBlur') + 'px'); r.style.setProperty('--ga', String(cfg.get('glassAlpha') / 100));
   r.style.setProperty('--fs', { s: '13px', m: '15px', l: '17px', xl: '19px' }[cfg.get('fs')] || '15px');
   window.__h12 = !!cfg.get('h12'); applyAccent(); fitVh();
-  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = t === 'light' ? '#eef3ff' : (am ? '#000000' : '#050814');
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = t === 'light' ? (cfg.get('ui') === 'classic' ? '#eef3ff' : '#f2f2f7') : (am ? '#000000' : (cfg.get('ui') === 'classic' ? '#050814' : '#0c0c10'));
 }
 function fitVh() { try { document.documentElement.style.setProperty('--vh', window.innerHeight + 'px'); } catch { /* ignore */ } }
 applyTheme();
@@ -876,14 +983,21 @@ function visibleChats() {
   list.sort((a, b) => (pinnedChat(b.id) - pinnedChat(a.id)) || (sort === 'name' ? chatTitle(a).localeCompare(chatTitle(b), 'ru') : sort === 'unread' ? (unreadOf(b) - unreadOf(a)) || ((b.lastTs || 0) - (a.lastTs || 0)) : (b.lastTs || 0) - (a.lastTs || 0)));
   return list;
 }
+function safeText(lm) {
+  if (!lm) return '';
+  const t = lm.text;
+  if (t != null && t !== 'null' && t !== 'undefined' && String(t).trim() !== '') return String(t);
+  return (typeof previewOf === 'function' ? previewOf(Object.assign({}, lm, { text: '' })) : '') || (lm.type === 'sticker' || lm.sticker ? 'Стикер' : '📎 Вложение');
+}
 function previewText(c) {
   const lm = c.lastMsg; if (!lm) return 'Нет сообщений';
   const who = lm.from === S.user.uid ? 'Вы: ' : (isGroup(c) ? peerName(lm.from) + ': ' : '');
-  return who + lm.text;
+  return who + safeText(lm);
 }
 function renderList() {
   const list = $('#list'); if (!list) return;
   if (S.tab === 'calls') return renderCallList();
+  if (S.tab === 'contacts') return renderContacts();
   const rows = [], q = S.q;
   if (S.results) {
     rows.push(h('div', { class: 'sect' }, 'Люди'));
@@ -892,7 +1006,7 @@ function renderList() {
   }
   if (!q || q.length < 2) {
     const sv = S.chats.find(isSaved);
-    if (S.flt === 'all') rows.push(rowEl({ uid: 'saved', name: '★', color: '#2f6bff' }, sv && sv.lastMsg ? sv.lastMsg.text : 'Заметки, файлы и ссылки для себя', sv && sv.lastMsg ? fmtTime(sv.lastMsg.ts) : '', 0, false, openSaved, S.active && chatOf(S.active) && isSaved(chatOf(S.active)), 'Избранное'));
+    if (S.flt === 'all') rows.push(rowEl({ uid: 'saved', name: '★', color: '#2f6bff' }, sv && sv.lastMsg ? safeText(sv.lastMsg) : 'Заметки, файлы и ссылки для себя', sv && sv.lastMsg ? fmtTime(sv.lastMsg.ts) : '', 0, false, openSaved, S.active && chatOf(S.active) && isSaved(chatOf(S.active)), 'Избранное'));
     if (S.flt === 'all') rows.push(rowEl({ uid: 'bots', name: '🤖', color: '#7c5cff' }, 'Погода, курсы валют, переводчик, игры, заметки…', '', 0, false, openBotCatalog, false, 'Каталог ботов'));
     if (S.flt === 'all' && !isNativeApp()) rows.push(rowEl({ uid: 'inst', name: '📲', color: '#2f6bff' }, 'Для Windows и Android', '', 0, false, openInstallDialog, false, 'Установить приложение'));
   }
@@ -1113,6 +1227,7 @@ function headMenu(e) {
     ['📥 В архив', () => { listToggle('archived', id, true); closeChat(); }],
     ['📤 Экспорт чата в файл', exportChat],
     ['🧹 Очистить историю у себя', () => { if (confirm('Очистить историю только у вас? У собеседника сообщения останутся.')) { mapSet('cleared', id, Date.now()); renderMsgs(); toast('История очищена'); } }],
+    (!saved && (isGroup(c) || u !== S.user.uid)) ? ['🚩 Пожаловаться', () => sendReport('report', isGroup(c) ? 'группу «' + (c.name || id) + '»' : '@' + ((S.peers[u] || {}).username || u)), true] : null,
     (!isGroup(c) && !saved && u !== S.user.uid) ? [iBlocked(u) ? '✅ Разблокировать' : '⛔ Заблокировать', () => (iBlocked(u) ? unblockUser(u) : blockUser(u)), !iBlocked(u)] : null,
   ]);
 }
@@ -1582,6 +1697,7 @@ async function enableNotifications() {
   renderNotifBar();
 }
 async function showNote(title, body, tag, chatId) {
+  if (!dndActive() || tag === 'test') vibr([180, 90, 180]);
   if (!canNotify() || Notification.permission !== 'granted' || (dndActive() && tag !== 'test')) return;
   const opts = { body, tag, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { chatId }, renotify: true, silent: !cfg.get('sound') };
   try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg && reg.showNotification) return await reg.showNotification(title, opts); } catch { /* пробуем обычный способ */ }
@@ -1589,7 +1705,7 @@ async function showNote(title, body, tag, chatId) {
 }
 function notifyMsg(c) {
   const lm = c.lastMsg || {};
-  showNote(chatTitle(c), cfg.get('preview') ? (isGroup(c) ? peerName(lm.from) + ': ' : '') + (lm.text || '').slice(0, 120) : 'Новое сообщение', c.id, c.id);
+  showNote(chatTitle(c), cfg.get('preview') ? (isGroup(c) ? peerName(lm.from) + ': ' : '') + safeText(lm).slice(0, 120) : 'Новое сообщение', c.id, c.id);
 }
 try { if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.chatId && S.user && chatOf(e.data.chatId)) openChat(e.data.chatId); }); } catch { /* ignore */ }
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch { /* ignore */ }
@@ -1901,6 +2017,7 @@ let CALL = null, INC = null, ringT = null, incTO = null;
 const callRef = (id) => db.collection('calls').doc(id);
 /* ---------- рингтоны: встроенные мелодии и свой файл ---------- */
 const RINGS = {
+  bigbad: { name: 'MinoChat (по умолчанию)', file: 'sounds/ring.mp3' },
   classic: { name: 'Классический', t: 2000, n: [[880, 0, 0.25, 'sine', 1320], [880, 0.26, 0.25, 'sine', 1320]] },
   soft: { name: 'Мягкий', t: 2400, n: [[784, 0, 0.3], [1047, 0.16, 0.45]] },
   beep: { name: 'Гудки', t: 2000, n: [[180, 0, 0.1, 'square'], [180, 0.14, 0.1, 'square']] },
@@ -1940,15 +2057,25 @@ async function ringCustomPlay(preview) {
   try { await ringAudio.play(); } catch { return false; }
   return true;
 }
+async function ringUrlPlay(src, preview) {
+  stopRingAudio(); ringAudio = new Audio(src); ringAudio.loop = !preview; ringAudio.volume = Math.min(1, ringVol());
+  if (preview) setTimeout(stopRingAudio, 6000);
+  try { await ringAudio.play(); } catch { return false; }
+  return true;
+}
+const vibr = (p) => { try { if (navigator.vibrate && cfg.get('vibe') !== false) navigator.vibrate(p); } catch { /* ignore */ } };
 function stopRingAudio() { try { if (ringAudio) { ringAudio.pause(); ringAudio = null; } if (ringUrl) { URL.revokeObjectURL(ringUrl); ringUrl = null; } } catch { /* ignore */ } }
 function ringPreview(k) {
   stopRingAudio();
   if (k === 'custom') return ringCustomPlay(true).then((ok) => { if (!ok) toast('Сначала выберите файл'); });
+  if (RINGS[k] && RINGS[k].file) return ringUrlPlay(RINGS[k].file, true);
   if (k !== 'silent') ringPlay((RINGS[k] || RINGS.classic).n, ringVol());
 }
 function startRing() {
-  stopRing(); const k = cfg.get('ring') || 'classic';
+  stopRing(); const k = cfg.get('ring') || 'bigbad';
+  vibr(Array.from({ length: 30 }, (_, i) => (i % 2 ? 500 : 900)));
   if (k === 'silent') return;
+  if (RINGS[k] && RINGS[k].file) { if (cfg.get('sound') && !dndActive()) ringUrlPlay(RINGS[k].file, false).then((ok) => { if (!ok && INC) ringLoop('classic'); }); return; }
   if (k === 'custom') { if (cfg.get('sound') && !dndActive()) ringCustomPlay(false).then((ok) => { if (!ok && INC) ringLoop('classic'); }); return; }
   ringLoop(k);
 }
@@ -1956,7 +2083,7 @@ function ringLoop(k) {
   const def = RINGS[k] || RINGS.classic, r = () => { if (!cfg.get('sound') || dndActive()) return; ringPlay(def.n, ringVol()); };
   r(); ringT = setInterval(r, def.t);
 }
-function stopRing() { clearInterval(ringT); ringT = null; stopRingAudio(); }
+function stopRing() { clearInterval(ringT); ringT = null; stopRingAudio(); vibr(0); }
 function startCalls() {
   unsubCalls = db.collection('calls').where('members', 'array-contains', S.user.uid).onSnapshot((snap) => {
     snap.docChanges().forEach((ch) => { if (ch.type !== 'removed') onCallDoc({ id: ch.doc.id, ...ch.doc.data() }); });
@@ -2302,15 +2429,36 @@ function startCallLog() {
   unsubCallLog = db.collection('callLog').where('owner', '==', S.user.uid).limit(300).onSnapshot((snap) => {
     S.callLog = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => b.ts - a.ts);
     S.callLog.forEach((r) => loadPeer(r.peer));
-    renderTabs(); if (S.tab === 'calls') renderList();
+    renderTabs(); if (S.tab === 'calls' || S.tab === 'contacts') renderList();
   }, () => { /* нет прав или сети */ });
 }
 const missedCount = () => { const seen = cfg.get('callsSeen') || 0; return (S.callLog || []).filter((r) => r.dir === 'in' && r.res !== 'ok' && r.ts > seen).length; };
+const TAB_USERS = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5a3.5 3.5 0 010 6.5M18 15c2 .6 3.5 2.2 3.5 5"/></svg>';
+const TAB_USER = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+function renderContacts() {
+  const list = $('#list'); if (!list) return;
+  const seen = new Set(), people = [];
+  S.chats.forEach((c) => {
+    if (isGroup(c)) return; const u = otherOf(c.id); if (!u || u === S.user.uid || seen.has(u) || BOTS[u]) return;
+    const p = S.peers[u]; if (!p || p.name === '…') return; seen.add(u); people.push(p);
+  });
+  people.sort((a, b) => String(a.name).localeCompare(String(b.name), 'ru'));
+  const rows = [h('button', { class: 'mxrow ctfind', onclick: () => { setTab('chats'); setTimeout(() => { const q = $('#q'); if (q) q.focus(); }, 60); } }, h('span', { class: 'mxt' }, h('b', {}, '🔍 Найти человека по логину'), h('small', {}, 'Введите @логин друга в поиске')))];
+  if (!people.length) rows.push(h('div', { class: 'empty' }, 'Контактов пока нет.', h('br'), 'Найдите друга по логину и напишите ему — он появится здесь.'));
+  let cur = '';
+  people.forEach((p) => {
+    const ch = ([...String(p.name).trim()][0] || '#').toUpperCase();
+    if (ch !== cur) { cur = ch; rows.push(h('div', { class: 'sect' }, ch)); }
+    rows.push(h('div', { class: 'row', onclick: () => { const id = chatIdOf(S.user.uid, p.uid); if (chatOf(id)) openChat(id); else openWith(p); } },
+      avatar(p, ''), h('div', { class: 'mid' }, h('div', { class: 't1' }, h('b', {}, p.name, vmark(p))), h('div', { class: 't2' }, h('span', { class: 'pv' }, p.status || ('@' + (p.username || '')))))));
+  });
+  list.replaceChildren(...rows);
+}
 function renderTabs() {
   const t = $('#tabs'); if (!t) return;
   const un = S.chats.reduce((a, c) => a + (muted(c.id) ? 0 : unreadOf(c)), 0), mc = missedCount();
   const mk = (id, icon, label, badge, fn) => { const b = h('button', { class: 'nbtn' + (S.tab === id ? ' on' : ''), onclick: fn }); b.innerHTML = icon; b.append(h('span', {}, label)); if (badge) b.append(h('i', { class: 'nbb' }, badge > 99 ? '99+' : badge)); return b; };
-  t.replaceChildren(mk('chats', TAB_CHAT, 'Чаты', un, () => setTab('chats')), mk('calls', ICON.phone, 'Звонки', mc, () => setTab('calls')), mk('set', ICON.gear, 'Настройки', 0, () => openSettings(undefined, true)));
+  t.replaceChildren(mk('chats', TAB_CHAT, 'Чаты', un, () => setTab('chats')), mk('contacts', TAB_USERS, 'Контакты', 0, () => setTab('contacts')), mk('calls', ICON.phone, 'Звонки', mc, () => setTab('calls')), mk('profile', TAB_USER, 'Профиль', 0, () => openSettings('profile', true)), mk('set', ICON.gear, 'Настройки', 0, () => openSettings(undefined, true)));
 }
 function setTab(t) {
   S.tab = t; const app = $('#app'); if (app) app.dataset.tab = t;
@@ -2889,7 +3037,7 @@ function openRingPicker(done) {
   const del = h('button', { class: 'link', type: 'button', onclick: async () => { await ringFileSet(null).catch(() => {}); cfg.set('ringFile', ''); if (cfg.get('ring') === 'custom') cfg.set('ring', 'classic'); draw(); } }, 'Удалить свой файл');
   const draw = () => {
     del.style.display = cfg.get('ringFile') ? '' : 'none';
-    const cur = cfg.get('ring') || 'classic';
+    const cur = cfg.get('ring') || 'bigbad';
     const row = (k, name, sub) => h('div', { class: 'row', style: 'cursor:pointer', onclick: () => { cfg.set('ring', k); ringPreview(k); draw(); } },
       h('div', { style: 'width:22px;height:22px;border-radius:50%;border:2px solid var(--a2,#2f6bff);display:grid;place-items:center;flex:none' }, cur === k ? h('div', { style: 'width:12px;height:12px;border-radius:50%;background:var(--a2,#2f6bff)' }) : null),
       h('div', { class: 'mid' }, h('b', {}, name), sub ? h('div', { class: 'pv' }, sub) : null),
@@ -3168,20 +3316,58 @@ function openDevPanel() {
 }
 
 /* ---------- настройки ---------- */
+const SUPPORT_MAIL = 'minochatsupport@gmail.com';
+function sendReport(kind, who) {
+  const ver = (document.querySelector('meta[name=ui-version]') || {}).content || '';
+  const me = (S.me && S.me.username) ? '@' + S.me.username : '';
+  const subj = kind === 'bug' ? 'MinoChat: ошибка' : 'MinoChat: жалоба' + (who ? ' на ' + who : '');
+  const body = (kind === 'bug' ? 'Опишите, что сломалось и что вы делали перед этим:' : 'Опишите, что случилось (можно приложить скриншот):') + '\n\n\n\n---\nНе удаляйте строки ниже, они помогут нам разобраться.\n' + (who ? 'Жалоба на: ' + who + '\n' : '') + 'Мой логин: ' + me + '\nВерсия: ' + ver + '\nУстройство: ' + navigator.userAgent;
+  const url = 'mailto:' + SUPPORT_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  toast('Открываю почту… Если не открылась, напишите на ' + SUPPORT_MAIL);
+  try { window.open(url, '_self'); } catch (e) { location.href = url; }
+}
+const MX_IC = {
+  store: '<path d="M4 8l1.5-4h13L20 8v1a3 3 0 01-6 0 3 3 0 01-4 0 3 3 0 01-6 0z"/><path d="M5 12v8h14v-8"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', bug: '<rect x="8" y="8" width="8" height="12" rx="4"/><path d="M12 8V5M8 12H4M16 12h4M8 17l-3 2M16 17l3 2M9 5l1.5 1.5M15 5l-1.5 1.5"/>',
+  profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', look: '<path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H18a3 3 0 003-3C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  chat: '<path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1121 12z"/>', notif: '<path d="M6 16V11a6 6 0 1112 0v5l2 2H4z"/><path d="M10 21h4"/>', privacy: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 118 0v3"/>',
+  acc: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5a3.5 3.5 0 010 6.5M18 15c2 .6 3.5 2.2 3.5 5"/>', data: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', invite: '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>', install: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 8v6m-3-3l3 3 3-3"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+};
+const mxIcon = (k) => { const sp = document.createElement('span'); sp.className = 'mxi'; sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (MX_IC[k] || '') + '</svg>'; return sp; };
 function openSettings(tab, full) {
-  tab = tab || 'profile';
+  const MAXUI = cfg.get('ui') !== 'classic';
+  tab = tab || (MAXUI ? 'menu' : 'profile');
   const body = h('div', { class: 'body' }), nav = h('div', { class: 'nav' });
-  const wrap = h('div', { class: 'card setm' + (full ? ' full' : '') }, nav, body);
+  const wrap = h('div', { class: 'card setm' + (full ? ' full' : '') + (MAXUI ? ' mx' : '') }, nav, body);
   const m = h('div', { class: 'modal' + (full ? ' full' : ''), onclick: (e) => { if (!full && e.target === m) m.remove(); } }, wrap); document.body.append(m);
   const T = [['profile', '👤 Профиль'], ['look', '🎨 Оформление'], ['chat', '💬 Чаты'], ['notif', '🔔 Уведомления'], ['privacy', '🔒 Приватность'], ['acc', '👥 Аккаунты'], ['data', '💾 Данные'], ['about', 'ℹ️ О MinoChat']];
-  const set = (k, v, re) => { cfg.set(k, v); if (['theme', 'acc', 'accCustom', 'wall', 'fs', 'bub', 'compact', 'anim', 'h12', 'glass', 'glassBlur', 'glassAlpha'].includes(k)) applyTheme(); if (re) re(); };
+  const set = (k, v, re) => { cfg.set(k, v); if (['theme', 'ui', 'acc', 'accCustom', 'wall', 'fs', 'bub', 'compact', 'anim', 'h12', 'glass', 'glassBlur', 'glassAlpha'].includes(k)) applyTheme(); if (re) re(); };
   const rl = (t, sub, ctl) => h('div', { class: 'rl' }, h('span', {}, t, sub ? h('small', {}, sub) : null), ctl);
   const tog = (k, t, sub, after) => rl(t, sub, h('input', { type: 'checkbox', checked: cfg.get(k) ? '' : null, onchange: (e) => { set(k, e.target.checked); after && after(e.target.checked); } }));
   const sel = (k, t, opts, sub, after) => rl(t, sub, h('select', { onchange: (e) => { set(k, e.target.value); after && after(); } }, opts.map(([v, l]) => h('option', { value: v, selected: String(cfg.get(k)) === v ? '' : null }, l))));
   const render = () => {
-    nav.replaceChildren(...T.map(([k, t]) => h('button', { class: tab === k ? 'on' : '', onclick: () => { tab = k; render(); } }, t)), full ? h('button', { class: 'closefull', onclick: () => m.remove() }, '✕ Закрыть') : null);
+    if (MAXUI) {
+      nav.className = 'shead';
+      const ttl = tab === 'menu' ? S.me.name : ((T.find((x) => x[0] === tab) || [0, ''])[1].replace(/^\S+\s/, ''));
+      nav.replaceChildren(h('button', { class: 'ib', 'aria-label': 'Назад', onclick: () => { if (tab === 'menu') m.remove(); else { tab = 'menu'; render(); } } }, mxIcon('back')),
+        h('b', {}, ttl), tab === 'menu' ? h('button', { class: 'ib', 'aria-label': 'Профиль', onclick: () => { tab = 'profile'; render(); } }, mxIcon('pen')) : h('span'));
+    } else nav.replaceChildren(...T.map(([k, t]) => h('button', { class: tab === k ? 'on' : '', onclick: () => { tab = k; render(); } }, t)), full ? h('button', { class: 'closefull', onclick: () => m.remove() }, '✕ Закрыть') : null);
     const out = [];
-    if (tab === 'profile') {
+    if (MAXUI && tab === 'menu') {
+      const row = (ic, t, fn, sub) => { const b = h('button', { class: 'mxrow', onclick: fn }, mxIcon(ic), h('span', { class: 'mxt' }, t, sub ? h('small', {}, sub) : null)); b.append(h('i', { class: 'mxch' }, '›')); return b; };
+      const T2 = Object.fromEntries(T.map(([k, t]) => [k, t.replace(/^\S+\s/, '')]));
+      const go = (k) => () => { tab = k; render(); };
+      const pc = h('button', { class: 'mxprof', onclick: go('profile') }, avatar(S.me, ''), h('span', { class: 'mxt' }, h('b', {}, S.me.name), h('small', {}, S.me.status || ('@' + S.me.username))));
+      out.push(pc,
+        h('div', { class: 'mxgrp' }, row('invite', 'Пригласить друзей', () => copyText(location.origin + location.pathname + '?u=' + S.me.username), 'Скопировать ссылку на мой профиль'),
+          !isNativeApp() ? row('install', 'Установить приложение', () => openInstallDialog()) : null,
+          row('store', 'MinoStore', () => window.open(STORE_URL, '_blank'), 'Все наши приложения и проекты')),
+        h('div', { class: 'mxgrp' }, row('notif', 'Уведомления и звук', go('notif')), row('privacy', 'Приватность и безопасность', go('privacy')), row('chat', 'Чаты и сообщения', go('chat')), row('acc', 'Аккаунты', go('acc'))),
+        h('div', { class: 'mxgrp' }, row('look', T2.look, go('look'))),
+        h('div', { class: 'mxgrp' }, row('bug', 'Сообщить об ошибке', () => sendReport('bug'), 'Письмо на ' + SUPPORT_MAIL), row('flag', 'Пожаловаться', () => sendReport('report'), 'На человека, сообщение или группу')),
+        h('div', { class: 'mxgrp' }, row('data', T2.data, go('data')), row('about', T2.about, go('about'))));
+    } else if (tab === 'profile') {
       const name = h('input', { class: 'inp', value: S.me.name, maxlength: 40 }), bio = h('textarea', { class: 'inp', rows: 2, maxlength: 120, placeholder: 'Пара слов о себе' }), st = h('input', { class: 'inp', value: S.me.status || '', maxlength: 40, placeholder: 'Например: на работе 💼' });
       bio.value = S.me.bio || '';
       const bd = h('input', { class: 'inp', type: 'date', value: S.me.bday || '' });
@@ -3217,6 +3403,7 @@ function openSettings(tab, full) {
         h('button', { class: 'btn ghost', onclick: () => { m.remove(); openPacks(); } }, '🎨 Мои наборы стикеров'));
     } else if (tab === 'look') {
       out.push(h('h2', {}, 'Оформление'),
+        sel('ui', 'Стиль', [['max', 'Новый (как в MAX)'], ['classic', 'Классический (неон)']]),
         sel('theme', 'Тема', [['dark', 'Тёмная'], ['light', 'Светлая'], ['amoled', 'AMOLED (чёрная)'], ['auto', 'Как в системе']]),
         h('div', { class: 'sect', style: 'margin-left:0' }, 'Цветовая схема'),
         h('div', { class: 'sw2' }, [...Object.keys(ACC), 'custom'].map((k) => h('button', { class: cfg.get('acc') === k ? 'on' : '', title: k, style: 'background:' + (k === 'custom' ? 'conic-gradient(red,yellow,lime,cyan,blue,magenta,red)' : `linear-gradient(135deg,${ACC[k][0]},${ACC[k][1]})`), onclick: () => { set('acc', k, render); } }))),
@@ -3286,6 +3473,12 @@ function openSettings(tab, full) {
         devUnlockBox(() => m.remove()));
     }
     body.replaceChildren(...out.filter(Boolean));
+    if (MAXUI) {
+      let g = null; [...body.children].forEach((el) => {
+        if (el.classList.contains('rl')) { if (!g) { g = h('div', { class: 'mxgrp' }); body.insertBefore(g, el); } g.append(el); } else g = null;
+      });
+      body.scrollTop = 0;
+    }
   };
   render();
 }
