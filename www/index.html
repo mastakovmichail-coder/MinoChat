@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050814">
-<meta name="ui-version" content="5.3.0">
+<meta name="ui-version" content="5.4.0">
 <link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -460,6 +460,17 @@ html[data-ui=max]:not([data-glass=on]) .fcard,html[data-ui=max]:not([data-glass=
 html[data-ui=max]:not([data-glass=on]) .callbox{background:radial-gradient(900px 600px at 50% 0,#3d2ba8,#0c0c10)}
 @media(max-width:700px){html[data-ui=max]:not([data-glass=on]) .modal:not(.full){align-items:end;padding:0}html[data-ui=max]:not([data-glass=on]) .modal:not(.full) .card{width:100%;max-width:none;border-radius:26px 26px 0 0;animation:sheet .28s both}@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}}
 
+
+/* ---- Liquid Glass: плавающая нижняя панель со стеклянной «линзой» ---- */
+html[data-glass=on] .navbar{position:relative;margin:0 12px calc(10px + env(safe-area-inset-bottom))!important;padding:6px;gap:0;border-radius:32px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07));backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 12px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06);touch-action:none;-webkit-user-select:none;user-select:none}
+html[data-glass=on] .navbar::before{content:'';position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(0,0,0,.18);transform:translateX(calc(var(--ti,0)*100%));transition:transform .38s cubic-bezier(.3,1.35,.5,1),opacity .2s;pointer-events:none}
+html[data-glass=on] .navbar.nopill::before{opacity:0}
+html[data-glass=on] .navbar .nbtn{z-index:1;background:transparent!important;border-radius:26px;padding:7px 2px 6px}
+html[data-glass=on] .navbar .nbtn.on{color:var(--a1)}
+#glens{position:fixed;left:0;top:0;width:92px;height:70px;margin:-35px 0 0 -46px;border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transform:scale(.6);transition:opacity .18s,transform .22s cubic-bezier(.3,1.5,.5,1);border:1px solid rgba(255,255,255,.6);background:radial-gradient(ellipse at 35% 25%,rgba(255,255,255,.35),rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 70%);backdrop-filter:saturate(2.2) brightness(1.2) contrast(1.05);-webkit-backdrop-filter:saturate(2.2) brightness(1.2) contrast(1.05);box-shadow:inset 0 0 14px rgba(255,255,255,.4),inset 5px 4px 9px rgba(110,170,255,.45),inset -5px -4px 9px rgba(255,120,170,.4),0 10px 26px rgba(0,0,0,.35)}
+#glens.on{opacity:1;transform:scale(1)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){html[data-glass=on] .navbar::before{transition:none}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -721,7 +732,7 @@ async function claimProfile(u, name, username) {
 const DEF = {
   theme: 'dark', ui: 'max', acc: 'max', accCustom: '#2f6bff', wall: 'aurora', fs: 'm', bub: 'round', compact: false, glass: false, glassBlur: 26, glassAlpha: 18, anim: true, h12: false,
   sendEnter: true, sound: true, tone: 'pop', vol: 0.6, sndSend: true, preview: true, dndOn: false, dndFrom: '23:00', dndTo: '07:00', dndUntil: 0,
-  hideSeen: false, noRead: false, noshot: false, lockMin: 0, ring: 'bigbad', filter: 'all', sort: 'time',
+  hideSeen: false, noRead: false, noshot: false, snow: true, lockMin: 0, ring: 'bigbad', filter: 'all', sort: 'time',
   qr: ['Привет!', 'Скоро отвечу', 'Позвони мне, пожалуйста', 'Спасибо!', 'Ок'], recentEmoji: [], recentStick: [],
   nick: {}, archived: [], unreadMark: [], hiddenChats: {}, cleared: {}, hiddenMsgs: {}, mute: {}, expChat: {}, reminders: [],
   stats: { sent: 0, chars: 0, photos: 0, files: 0, voice: 0, calls: 0 }, pin: '', pinSalt: '',
@@ -2481,6 +2492,8 @@ function renderTabs() {
   const t = $('#tabs'); if (!t) return;
   const un = S.chats.reduce((a, c) => a + (muted(c.id) ? 0 : unreadOf(c)), 0), mc = missedCount();
   const mk = (id, icon, label, badge, fn) => { const b = h('button', { class: 'nbtn' + (S.tab === id ? ' on' : ''), onclick: fn }); b.innerHTML = icon; b.append(h('span', {}, label)); if (badge) b.append(h('i', { class: 'nbb' }, badge > 99 ? '99+' : badge)); return b; };
+  const ti = ['chats', 'contacts', 'calls', 'profile', 'set'].indexOf(S.tab); t.style.setProperty('--ti', ti < 0 ? 0 : ti); t.classList.toggle('nopill', ti < 0 || ti > 2);
+  if (!t.__gl) { t.__gl = 1; glassNav(t); }
   t.replaceChildren(mk('chats', TAB_CHAT, 'Чаты', un, () => setTab('chats')), mk('contacts', TAB_USERS, 'Контакты', 0, () => setTab('contacts')), mk('calls', ICON.phone, 'Звонки', mc, () => setTab('calls')), mk('profile', TAB_USER, 'Профиль', 0, () => openSettings('profile', true)), mk('set', ICON.gear, 'Настройки', 0, () => openSettings(undefined, true)));
 }
 function setTab(t) {
@@ -3342,6 +3355,62 @@ function openDevPanel() {
 /* ---------- настройки ---------- */
 /* подстраховка: если в сборке нет native.js — догружаем (иначе не работают обновления и уведомления) */
 (function () { try { const C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform() && !window.__mcNativeLoaded) { const sc = document.createElement('script'); sc.src = 'native.js'; document.body.appendChild(sc); } } catch (e) { /* ignore */ } })();
+/* ---------- Liquid Glass: линза на нижней панели ---------- */
+function glassNav(t) {
+  let lens = null, down = false, sx = 0, moved = false, sup = false;
+  const glassOn = () => document.documentElement.getAttribute('data-glass') === 'on';
+  const idxAt = (x) => { const r = t.getBoundingClientRect(); return Math.max(0, Math.min(4, Math.floor((x - r.left - 6) / ((r.width - 12) / 5)))); };
+  const put = (x) => { if (!lens) return; const r = t.getBoundingClientRect(); lens.style.transform = ''; lens.style.left = Math.max(r.left + 30, Math.min(r.right - 30, x)) + 'px'; lens.style.top = (r.top + r.height / 2) + 'px'; };
+  t.addEventListener('pointerdown', (e) => {
+    if (!glassOn() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    down = true; moved = false; sx = e.clientX;
+    if (!lens) { lens = document.createElement('div'); lens.id = 'glens'; document.body.append(lens); }
+    put(e.clientX); void lens.offsetWidth; lens.classList.add('on');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    if (Math.abs(e.clientX - sx) > 8) moved = true;
+    put(e.clientX);
+    if (moved) { const i = idxAt(e.clientX); t.style.setProperty('--ti', i); t.classList.toggle('nopill', i > 2); }
+  }, { passive: true });
+  const up = (e) => {
+    if (!down) return; down = false;
+    if (lens) lens.classList.remove('on');
+    if (moved && e && e.type === 'pointerup') { const b = t.querySelectorAll('.nbtn')[idxAt(e.clientX)]; if (b) b.click(); sup = true; setTimeout(() => { sup = false; }, 400); }
+    setTimeout(() => { try { renderTabs(); } catch (er) { /* ignore */ } }, 30);
+  };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  t.addEventListener('click', (e) => { if (sup) { sup = false; e.stopPropagation(); e.preventDefault(); } }, true);
+}
+
+/* ---------- снег ---------- */
+let snowRaf = 0, snowCv = null, snowF = [];
+function snowApply() {
+  const on = cfg.get('snow') !== false;
+  if (!on) { cancelAnimationFrame(snowRaf); snowRaf = 0; if (snowCv) { snowCv.remove(); snowCv = null; } return; }
+  if (snowCv) return;
+  snowCv = document.createElement('canvas'); snowCv.id = 'snow'; document.body.append(snowCv);
+  const cx = snowCv.getContext('2d'); let W = 0, H = 0, last = 0;
+  const size = () => { const d = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; snowCv.width = W * d; snowCv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  size(); window.addEventListener('resize', size);
+  const N = W < 600 ? 45 : 80;
+  snowF = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, v: 18 + Math.random() * 38, s: Math.random() * 6.3, w: 0.4 + Math.random() * 0.9 }));
+  const tick = (t) => {
+    snowRaf = requestAnimationFrame(tick);
+    if (document.hidden) { last = t; return; }
+    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    cx.clearRect(0, 0, W, H);
+    for (const f of snowF) {
+      f.y += f.v * dt; f.s += f.w * dt; f.x += Math.sin(f.s) * 14 * dt;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      if (f.x > W + 5) f.x = -5; else if (f.x < -5) f.x = W + 5;
+      cx.globalAlpha = 0.45 + f.r / 7; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fillStyle = '#fff'; cx.fill();
+    }
+  };
+  snowRaf = requestAnimationFrame(tick);
+}
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches || cfg.get('snow') === true) snowApply(); } catch (e) { /* ignore */ }
+
 /* ---------- отложенная отправка ---------- */
 function schedulePrompt() {
   const inp = $('#inp'); const text = inp && inp.value.trim();
@@ -3501,7 +3570,7 @@ function openSettings(tab, full) {
         tog('glass', '💧 Жидкое стекло', 'Прозрачные стеклянные панели, блики и живой фон', render),
         cfg.get('glass') ? rl('Размытие стекла', '', h('input', { type: 'range', min: 6, max: 44, step: 2, value: cfg.get('glassBlur'), oninput: (e) => set('glassBlur', +e.target.value) })) : null,
         cfg.get('glass') ? rl('Прозрачность', 'Левее — прозрачнее', h('input', { type: 'range', min: 6, max: 40, step: 2, value: cfg.get('glassAlpha'), oninput: (e) => set('glassAlpha', +e.target.value) })) : null,
-        tog('compact', 'Компактный режим', 'Меньше отступов между сообщениями'), tog('anim', 'Анимации'), tog('h12', '12-часовой формат времени', 'Например 3:45 PM'));
+        tog('compact', 'Компактный режим', 'Меньше отступов между сообщениями'), tog('snow', '❄️ Снег', 'Падающий снег на экране', () => snowApply()), tog('anim', 'Анимации'), tog('h12', '12-часовой формат времени', 'Например 3:45 PM'));
     } else if (tab === 'chat') {
       out.push(h('h2', {}, 'Чаты'),
         tog('sendEnter', 'Enter отправляет сообщение', 'Выкл.: отправка по Ctrl+Enter'),

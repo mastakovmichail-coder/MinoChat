@@ -25,8 +25,11 @@ for d, px in sizes.items():
     im.save(dd + '/ic_launcher.png'); im.save(dd + '/ic_launcher_round.png'); im.save(dd + '/ic_launcher_foreground.png')
 # значок уведомления (белый силуэт)
 os.makedirs(RES + '/drawable', exist_ok=True)
-st = src.resize((96, 96), Image.LANCZOS); a = st.split()[3]
-w = Image.new('RGBA', (96, 96), (255, 255, 255, 0)); w.putalpha(a); w.save(RES + '/drawable/ic_stat_icon.png')
+if os.path.exists('stat.png'):
+    Image.open('stat.png').convert('RGBA').save(RES + '/drawable/ic_stat_icon.png')
+else:
+    st = src.resize((96, 96), Image.LANCZOS); a = st.split()[3]
+    w = Image.new('RGBA', (96, 96), (255, 255, 255, 0)); w.putalpha(a); w.save(RES + '/drawable/ic_stat_icon.png')
 
 # 3) цвета и сплэш
 cl = RES + '/values/colors.xml'
