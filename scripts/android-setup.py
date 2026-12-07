@@ -415,6 +415,13 @@ public class MCPush {
             } catch (Exception e) { /* ignore */ }
         } });
     }
+    @JavascriptInterface public void setSecure(final boolean on) {
+        p().edit().putBoolean("secure", on).apply();
+        act.runOnUiThread(new Runnable() { public void run() {
+            if (on) act.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            else act.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        } });
+    }
     @JavascriptInterface public void clearCall() {
         ((NotificationManager) act.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(McPushHelper.CALL_ID);
     }
@@ -533,6 +540,7 @@ if 'MCPush' not in _ma3:
             });
         } catch (Exception e) { /* ignore */ }
         McPushHelper.handle(this, getIntent());
+        if (getSharedPreferences("mc", Context.MODE_PRIVATE).getBoolean("secure", false)) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
 ''', 1)
     _i = _ma3.rstrip().rfind('}')
     _ma3 = _ma3[:_i] + '''

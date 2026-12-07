@@ -1,3 +1,4 @@
+window.__mcNativeLoaded = true;
 /* Мост для Android-приложения: уведомления через системные (WebView их не умеет). В браузере ничего не делает. */
 (function () {
   const C = window.Capacitor;
@@ -40,8 +41,9 @@
   const cur = () => { const m = document.querySelector('meta[name=ui-version]'); return m ? m.content : '0.0.0'; };
   let busy = false;
   const say = (t) => { try { if (typeof toast === 'function') toast(t); } catch { /* ignore */ } };
-  async function apply(j) {
+  async function apply(j, manual) {
     if (busy) return;
+    if (manual) { try { localStorage.removeItem('mc_upd_try_' + j.version); } catch { /* ignore */ } }
     // защита от бесконечного скачивания: одну и ту же версию пробуем не больше 3 раз
     let tr = 0; const key = 'mc_upd_try_' + j.version;
     try { tr = +localStorage.getItem(key) || 0; } catch { /* ignore */ }
@@ -51,6 +53,7 @@
     try {
       say('Скачиваю обновление ' + j.version + '…');
       const b = await CU.download({ url: BASE + '/' + j.zip.replace(/^\//, ''), version: j.version, checksum: j.checksum || '' });
+      if (manual) { try { await CU.next({ id: b.id }); } catch (e2) { try { await CU.next(b); } catch (e3) { /* ignore */ } } busy = false; say('Обновление скачано. Полностью закройте приложение и откройте снова, чтобы оно установилось'); return; }
       say('Обновление готово, перезапускаю…');
       setTimeout(() => CU.set(b), 1200);
     } catch (e) { busy = false; say('Не удалось обновить интерфейс'); }
@@ -74,7 +77,7 @@
   if (!C || !C.isNativePlatform || !C.isNativePlatform() || !N) return;
   const BASE = 'https://speeky-a0653.web.app';
   const say = (t) => { try { if (typeof toast === 'function') toast(t); } catch { /* ignore */ } };
-  let busy = false, tried = '';
+  let busy = false, tried = '', waitTimer = 0, askedOnce = false;
   window.__apkState = (s) => {
     if (s === 'ready') say('Новая версия скачана — подтвердите установку');
     else if (s === 'error') { busy = false; say('Не удалось скачать обновление приложения'); }
@@ -85,13 +88,35 @@
       const r = await fetch(BASE + '/apk.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
       const j = await r.json(); if (!(j.versionCode > N.versionCode())) return;
       if (tried === String(j.versionCode)) return;
-      if (!N.canInstall()) { tried = ''; say('Разрешите MinoChat устанавливать обновления, затем вернитесь в приложение'); setTimeout(() => N.allowInstall(), 1800); return; }
+      if (!N.canInstall()) {
+        tried = '';
+        if (!waitTimer) {
+          say('Разрешите MinoChat устанавливать обновления, затем вернитесь в приложение');
+          if (!askedOnce) { askedOnce = true; setTimeout(() => N.allowInstall(), 1800); }
+          waitTimer = setInterval(() => { try { if (N.canInstall()) { clearInterval(waitTimer); waitTimer = 0; check(); } } catch { /* ignore */ } }, 10000);
+        }
+        return;
+      }
+      if (waitTimer) { clearInterval(waitTimer); waitTimer = 0; }
       tried = String(j.versionCode); busy = true;
       say('Скачиваю новую версию приложения ' + (j.versionName || '') + '…');
       N.install(/^https:/.test(j.file || '') ? j.file : BASE + '/' + (j.file || 'MinoChat.apk'));
       setTimeout(() => { busy = false; }, 120000);
     } catch { /* нет сети */ }
   }
+  window.mcApkCheck = async function () {
+    try {
+      const r = await fetch(BASE + '/apk.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return 'Не удалось проверить обновления приложения';
+      const j = await r.json(), cur = N.versionCode();
+      const nm = (c) => Math.floor(c / 10000) + '.' + (Math.floor(c / 100) % 100) + '.' + (c % 100);
+      if (!(j.versionCode > cur)) return '✅ Установлена последняя версия приложения (' + nm(cur) + ')';
+      tried = ''; busy = false;
+      const ok = N.canInstall();
+      check();
+      return ok ? '⬇ Скачиваю версию ' + (j.versionName || nm(j.versionCode)) + '… потом подтвердите установку' : 'Вышла версия ' + (j.versionName || nm(j.versionCode)) + '. Разрешите установку из этого источника и вернитесь в приложение — скачивание начнётся само';
+    } catch (e) { return 'Нет связи с сервером обновлений'; }
+  };
   setTimeout(check, 7000);
   try { const A = C.Plugins.App; if (A) A.addListener('appStateChange', (s) => { if (s && s.isActive) setTimeout(check, 2000); }); } catch { /* ignore */ }
   setInterval(check, 30 * 60 * 1000);
@@ -105,6 +130,7 @@
   window.mcFullScreenOk = function () { try { return P.fullScreenOk(); } catch (e) { return true; } };
   window.mcAllowFullScreen = function () { try { P.allowFullScreen(); } catch (e) {} };
   window.mcClearCall = function () { try { P.clearCall(); } catch (e) {} };
+  window.mcSetSecure = function (v) { try { P.setSecure(!!v); } catch (e) {} };
   function pull() {
     let s = ''; try { s = P.pending(); } catch (e) {}
     if (!s) return;
