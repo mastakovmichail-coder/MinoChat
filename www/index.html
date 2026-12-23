@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
-<meta name="ui-version" content="5.5.0">
+<meta name="ui-version" content="5.6.0">
 <link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -502,6 +502,31 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @keyframes mcrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 [data-anim=off] *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Главный экран ===== */
+html[data-ui][data-theme] #meBar{margin:calc(10px + env(safe-area-inset-top)) 12px 4px;padding:10px 12px;gap:12px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#5b3df5,#8a5cff 55%,#2f9bff);box-shadow:0 12px 26px -12px #6b4cff}
+html[data-ui][data-theme] #meBar>div:first-child{border-radius:50%;padding:3px;background:rgba(255,255,255,.5);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+html[data-ui][data-theme] #meBar>div:first-child:hover{transform:scale(1.08) rotate(-4deg)}html[data-ui][data-theme] #meBar>div:first-child:active{transform:scale(.92)}
+html[data-ui][data-theme] #meBar .nm b{color:#fff;font-size:18px}html[data-ui][data-theme] #meBar .nm small{color:rgba(255,255,255,.85)}
+html[data-ui][data-theme] #meBar .ib{width:44px;height:44px;border-radius:16px;border:0;color:#fff;background:rgba(255,255,255,.2);box-shadow:none}
+html[data-ui][data-theme] #meBar .ib:hover{background:rgba(255,255,255,.34)}
+html[data-ui][data-theme] .search .inp{border-radius:18px;border:1.5px solid transparent;background:var(--panel2);transition:.2s}
+html[data-ui][data-theme] .search .inp:focus{border-color:#7c5cff;background:var(--panel);box-shadow:0 0 0 4px rgba(124,92,255,.18)}
+html[data-ui][data-theme] .chips button{border-radius:999px;transition:transform .2s,background .2s}html[data-ui][data-theme] .chips button:active{transform:scale(.92)}
+html[data-ui][data-theme] .list .row{width:calc(100% - 16px);margin:2px 8px;border-radius:20px;padding:10px 12px}
+html[data-ui][data-theme] .list .row:hover,html[data-ui][data-theme] .list .row.on{background:color-mix(in srgb,#7c5cff 11%,transparent)}
+html[data-ui][data-theme] .list .row .badge{background:linear-gradient(135deg,#6b4cff,#2f9bff)}
+html[data-ui][data-theme] .navbar{margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:26px;border:1px solid var(--line);background:var(--panel);box-shadow:0 10px 30px -14px rgba(50,40,140,.45)}
+html[data-ui][data-theme] .navbar .nbtn{border-radius:20px;padding:7px 2px 6px;transition:background .25s,color .25s,transform .2s}
+html[data-ui][data-theme] .navbar .nbtn:active{transform:scale(.9)}
+html[data-ui][data-theme] .navbar .nbtn.on{color:#fff;background:linear-gradient(135deg,#6b4cff,#8d5fff);box-shadow:0 8px 16px -8px #6b4cff}
+html[data-ui][data-theme] .navbar .nbtn svg{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}html[data-ui][data-theme] .navbar .nbtn.on svg{transform:translateY(-1px) scale(1.12)}
+html[data-ui][data-theme] .comp{border:1.5px solid var(--line);border-radius:28px;transition:border-color .2s,box-shadow .2s}
+html[data-ui][data-theme] .comp:focus-within{border-color:#7c5cff;box-shadow:0 0 0 4px rgba(124,92,255,.16)}
+html[data-ui][data-theme] .bar .ib:hover{transform:scale(1.1)}html[data-ui][data-theme] .bar .ib:active{transform:scale(.88)}
+html[data-ui][data-theme] .fab{border-radius:20px;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}html[data-ui][data-theme] .fab:hover{transform:scale(1.1) rotate(6deg)}
+[data-anim=off] *{animation:none!important;transition:none!important}
+html[data-ui][data-theme] .chips>.on{color:#fff;background:linear-gradient(135deg,#6b4cff,#8d5fff)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
