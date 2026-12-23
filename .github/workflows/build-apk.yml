@@ -22,18 +22,9 @@ jobs:
       - run: npx cap add android
       - run: python3 scripts/android-setup.py
       - run: npx cap sync android
-      - name: Add Maven Central mirror (protects from error 429)
-        run: |
-          M="maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }"
-          find android node_modules/@capacitor* node_modules/@capgo -name '*.gradle' -print0 | xargs -0 sed -i "s#mavenCentral()#$M; mavenCentral()#g"
       - name: Build release APK
         working-directory: android
-        run: |
-          for i in 1 2 3; do
-            ./gradlew assembleRelease --no-daemon && exit 0
-            echo "Build failed, retry $i in 60s"; sleep 60
-          done
-          exit 1
+        run: ./gradlew assembleRelease --no-daemon
       - name: Sign APK (v1+v2+v3) and verify
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
