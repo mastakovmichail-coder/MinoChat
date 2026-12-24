@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
-<meta name="ui-version" content="5.6.0">
+<meta name="ui-version" content="6.3.0">
 <link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -475,7 +475,7 @@ html[data-glass=on] .navbar .nbtn.on{color:var(--a1)}
 /* ===== Красивое оформление: только внешний вид ===== */
 [data-theme=light] .modal:not(.full){background:rgba(30,45,90,.28)}
 .row{transition:background .2s,transform .2s}.row:hover{transform:translateX(3px)}.row:active{transform:scale(.98)}
-.m .bub{animation:mcpop .32s cubic-bezier(.2,.9,.3,1.25) both}.me .bub{transform-origin:100% 100%}.them .bub{transform-origin:0 100%}
+.fresh .bub{animation:mcpop .32s cubic-bezier(.2,.9,.3,1.25) both}.me .bub{transform-origin:100% 100%}.them .bub{transform-origin:0 100%}
 .modal .card{animation:mcrise .34s cubic-bezier(.2,.8,.2,1) both}
 .ib{transition:transform .18s,background .2s}.ib:active{transform:scale(.88)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
@@ -527,6 +527,60 @@ html[data-ui][data-theme] .bar .ib:hover{transform:scale(1.1)}html[data-ui][data
 html[data-ui][data-theme] .fab{border-radius:20px;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}html[data-ui][data-theme] .fab:hover{transform:scale(1.1) rotate(6deg)}
 [data-anim=off] *{animation:none!important;transition:none!important}
 html[data-ui][data-theme] .chips>.on{color:#fff;background:linear-gradient(135deg,#6b4cff,#8d5fff)}
+
+html[data-m3=on] .bgfx,html[data-m3=on] #bgfx{display:none!important}html[data-m3=on] body::before,html[data-m3=on] body::after{display:none}
+.modal.docked{inset:auto;padding:0!important;background:var(--bg);backdrop-filter:none;z-index:60}
+.modal.docked .setm{width:100%;height:100%;max-height:100%;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.modal.docked .closefull{display:none!important}
+/* ===== Material You 3 ===== */
+html[data-m3=on][data-ui][data-theme]{--bg:color-mix(in srgb,var(--a1) 5%,#fff);--panel:color-mix(in srgb,var(--a1) 9%,#fff);--panel2:color-mix(in srgb,var(--a1) 11%,#fff);--them:color-mix(in srgb,var(--a1) 12%,#fff);--line:color-mix(in srgb,var(--a1) 14%,transparent);--text:#1c1b20;--muted:#5f5c68;--tone:color-mix(in srgb,var(--a1) 24%,#fff);--on:color-mix(in srgb,var(--a1) 45%,#000)}
+html[data-m3=on][data-ui][data-theme][data-theme=dark]{--bg:color-mix(in srgb,var(--a1) 6%,#111014);--panel:color-mix(in srgb,var(--a1) 10%,#17161b);--panel2:color-mix(in srgb,var(--a1) 14%,#1d1b22);--them:var(--panel2);--text:#e8e1ec;--muted:#aca7b6;--tone:color-mix(in srgb,var(--a1) 38%,#1d1b22);--on:color-mix(in srgb,var(--a1) 25%,#fff)}
+html[data-m3=on][data-ui][data-theme] body{font-family:Roboto,"Segoe UI",system-ui,sans-serif}
+html[data-m3=on][data-ui][data-theme] #meBar,html[data-m3=on][data-ui][data-theme] .setm.mx .mxprof{background:var(--tone);color:var(--on);box-shadow:none;border-radius:28px}
+html[data-m3=on][data-ui][data-theme] #meBar .nm b,html[data-m3=on][data-ui][data-theme] #meBar .nm small,html[data-m3=on][data-ui][data-theme] .setm.mx .mxprof small{color:var(--on)}
+html[data-m3=on][data-ui][data-theme] #meBar .ib{background:var(--bg);color:var(--on)}
+html[data-m3=on][data-ui][data-theme] .navbar{margin:0;border:0;border-radius:0;box-shadow:none;background:var(--panel);padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
+html[data-m3=on][data-ui][data-theme] .navbar .nbtn,html[data-m3=on][data-ui][data-theme] .navbar .nbtn.on{background:none;box-shadow:none;color:var(--muted);padding:0}
+html[data-m3=on][data-ui][data-theme] .navbar .nbtn svg{box-sizing:content-box;width:22px;height:22px;padding:5px 18px;border-radius:16px;transition:background .25s,padding .25s}
+html[data-m3=on][data-ui][data-theme] .navbar .nbtn.on{color:var(--text)}html[data-m3=on][data-ui][data-theme] .navbar .nbtn.on svg{background:var(--tone);color:var(--on);transform:none}
+html[data-m3=on][data-ui][data-theme] .list .row.on,html[data-m3=on][data-ui][data-theme] .list .row:hover,html[data-m3=on][data-ui][data-theme] .chips>.on{background:var(--tone);color:var(--on)}
+html[data-m3=on][data-ui][data-theme] .chips>*{border-radius:10px}
+html[data-m3=on][data-ui][data-theme] .list .row .badge,html[data-m3=on][data-ui][data-theme] .btn{background:var(--a1);box-shadow:none;color:#fff}html[data-m3=on][data-ui][data-theme] .btn:before{display:none}
+html[data-m3=on][data-ui][data-theme] .btn{border-radius:999px}
+html[data-m3=on][data-ui][data-theme] .me .bub{background:var(--a1);border-radius:22px 22px 6px 22px;box-shadow:none}
+html[data-m3=on][data-ui][data-theme] .them .bub{background:var(--them);border-radius:22px 22px 22px 6px}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxgrp{background:none;border:0}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxrow,html[data-m3=on][data-ui][data-theme] .setm.mx .mxgrp .rl{background:var(--panel2);border:0;margin-bottom:3px;border-radius:8px}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxgrp>:first-child{border-top-left-radius:24px;border-top-right-radius:24px}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxgrp>:last-child{border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxrow .mxi{border-radius:50%;background:var(--tone);color:var(--on)}
+html[data-m3=on][data-ui][data-theme] .fab{border-radius:18px;background:var(--tone);color:var(--on);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+html[data-m3=on][data-ui][data-theme] .setm.mx .rl input[type=checkbox]{width:52px;height:32px;border-radius:16px;border:2px solid var(--muted);background:var(--panel)}
+html[data-m3=on][data-ui][data-theme] .setm.mx .rl input[type=checkbox]:checked{background:var(--a1);border-color:var(--a1)}
+html[data-m3=on][data-ui][data-theme] .setm.mx .rl input[type=checkbox]:after{left:6px;top:6px;width:16px;height:16px;background:var(--muted);box-shadow:none}
+html[data-m3=on][data-ui][data-theme] .setm.mx .rl input[type=checkbox]:checked:after{left:22px;top:2px;width:24px;height:24px;background:#fff}
+.modal.docked .setm{border-radius:0!important;box-shadow:none}
+html[data-m3=on][data-ui][data-theme] canvas#bgfx,html[data-m3=on][data-ui][data-theme] .bgfx,html[data-m3=on][data-ui][data-theme] #fx,html[data-m3=on][data-ui][data-theme] .particles,html[data-m3=on][data-ui][data-theme] .snow{display:none!important}
+html[data-m3=on][data-ui][data-theme] #meBar{background:none;border-radius:0;margin:calc(8px + env(safe-area-inset-top)) 8px 0;padding:8px 12px}
+html[data-m3=on][data-ui][data-theme] #meBar .nm b{font-size:30px;font-weight:400;letter-spacing:0;color:var(--text)}H #meBar .nm small{color:var(--muted)}
+html[data-m3=on][data-ui][data-theme] #meBar .ib{border-radius:50%;background:var(--tone)}
+html[data-m3=on][data-ui][data-theme] .search .inp{height:56px;border-radius:28px;background:var(--tone);border:0;padding-left:52px;font-size:16px}
+html[data-m3=on][data-ui][data-theme] .chips>*{border-radius:8px;background:transparent;border:1px solid var(--muted);height:34px}
+html[data-m3=on][data-ui][data-theme] .chips>.on{border-color:transparent;background:var(--tone)}
+html[data-m3=on][data-ui][data-theme] .list .row{margin:0 12px 3px;width:calc(100% - 24px);border-radius:6px;background:var(--panel2);min-height:76px}
+html[data-m3=on][data-ui][data-theme] .list .row:first-of-type{border-radius:28px 28px 6px 6px}
+html[data-m3=on][data-ui][data-theme] .list .row:last-of-type{border-radius:6px 6px 28px 28px}
+html[data-m3=on][data-ui][data-theme] .list .row:active{border-radius:28px}H .list .row:hover{transform:none}
+html[data-m3=on][data-ui][data-theme] .list .row>:first-child,html[data-m3=on][data-ui][data-theme] .list .row>:first-child>*{border-radius:18px}
+html[data-m3=on][data-ui][data-theme] .navbar .nbtn svg{padding:6px 22px}H .navbar .nbtn span{font-size:12px;font-weight:600}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxprof{background:none;padding:12px;color:var(--text)}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxprof b{font-size:28px;font-weight:400}H .setm.mx .mxprof small{color:var(--muted)}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxprof .av{width:120px;height:120px;font-size:48px;border-radius:42% 58% 45% 55%/55% 45% 55% 45%;box-shadow:none}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxrow{min-height:72px}
+html[data-m3=on][data-ui][data-theme] .setm.mx .mxrow[data-ic] .mxi{background:color-mix(in srgb,var(--c,#2f7cff) 30%,#fff);color:color-mix(in srgb,var(--c,#2f7cff) 55%,#000);width:40px;height:40px}
+.post{text-align:left;background:var(--panel2);border-radius:20px;padding:14px 16px;margin:0 0 12px}.post b{display:block;font-size:17px}.post small{color:var(--muted)}.post ul{margin:8px 0;padding-left:20px}.shots{display:flex;gap:8px;overflow-x:auto}.shots img{width:150px;flex:none;border-radius:14px;border:1px solid var(--line)}
+.modal.docked.news>.card{width:100%!important;height:100%;max-height:100%!important;border-radius:0;display:flex;flex-direction:column;overflow:hidden!important}.news .feed{flex:1;overflow:auto;min-height:0}.news .compose{border-top:1px solid var(--line);padding-top:8px}.news .compose textarea{width:100%;resize:none;margin-bottom:6px}.news .compose .btn{margin-top:6px}
+html[data-ui][data-theme] .navbar{grid-template-columns:repeat(6,minmax(0,1fr))}html[data-ui][data-theme] .navbar .nbtn{min-width:0;font-size:10px}html[data-ui][data-theme] .navbar .nbtn span{font-size:10px}html[data-ui][data-theme] .navbar .nbtn svg{padding-left:12px;padding-right:12px}.srch{display:flex;gap:8px;margin-bottom:8px}.srch .inp{flex:1;min-width:0;margin:0}.srch .btn{width:auto;margin:0}.trk{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border:0;border-radius:16px;background:none;color:var(--text);text-align:left;cursor:pointer}.trk.on{background:var(--panel2)}.trk img{width:52px;height:52px;border-radius:12px;object-fit:cover}.trk span{min-width:0}.trk b,.trk small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trk small{color:var(--muted)}.now{display:flex;align-items:center;gap:4px}.now span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ext{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ext small{width:100%}.ext iframe{width:100%;height:170px;border:0;border-radius:16px;margin-bottom:8px}html[data-ui][data-theme] .ext .link{display:inline-flex;width:auto;height:34px;padding:0 14px;font-size:13px;border-radius:999px;border:1px solid var(--line);margin:0}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -786,7 +840,7 @@ async function claimProfile(u, name, username) {
    MinoChat - ядро: настройки, оформление, звуки, список чатов, открытие чата
    ===================================================================== */
 const DEF = {
-  theme: 'light', ui: 'max', acc: 'max', accCustom: '#2f6bff', wall: 'aurora', fs: 'm', bub: 'round', compact: false, glass: false, glassBlur: 26, glassAlpha: 18, anim: true, h12: false,
+  m3: false, theme: 'light', ui: 'max', acc: 'max', accCustom: '#2f6bff', wall: 'aurora', fs: 'm', bub: 'round', compact: false, glass: false, glassBlur: 26, glassAlpha: 18, anim: true, h12: false,
   sendEnter: true, sound: true, tone: 'pop', vol: 0.6, sndSend: true, preview: true, dndOn: false, dndFrom: '23:00', dndTo: '07:00', dndUntil: 0,
   hideSeen: false, noRead: false, noshot: false, snow: true, lockMin: 0, ring: 'bigbad', filter: 'all', sort: 'time',
   qr: ['Привет!', 'Скоро отвечу', 'Позвони мне, пожалуйста', 'Спасибо!', 'Ок'], recentEmoji: [], recentStick: [],
@@ -837,7 +891,7 @@ function applyTheme() {
   if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   if (t === 'night') { const hh = new Date().getHours(); t = (hh >= 21 || hh < 7) ? 'dark' : 'light'; }
   if (t === 'amoled') { t = 'dark'; am = true; }
-  r.setAttribute('data-theme', t); r.setAttribute('data-amoled', am ? 'on' : 'off');
+  r.dataset.m3 = cfg.get('m3') ? 'on' : 'off'; r.setAttribute('data-theme', t); r.setAttribute('data-amoled', am ? 'on' : 'off');
   r.dataset.ui = cfg.get('ui') === 'classic' ? 'classic' : 'max'; r.dataset.wall = cfg.get('wall'); r.dataset.bub = cfg.get('bub'); r.dataset.compact = cfg.get('compact') ? 'on' : 'off'; r.dataset.anim = cfg.get('anim') ? 'on' : 'off'; r.setAttribute('data-glass', cfg.get('glass') ? 'on' : 'off'); r.style.setProperty('--gb', cfg.get('glassBlur') + 'px'); r.style.setProperty('--ga', String(cfg.get('glassAlpha') / 100));
   r.style.setProperty('--fs', { s: '13px', m: '15px', l: '17px', xl: '19px' }[cfg.get('fs')] || '15px');
   window.__h12 = !!cfg.get('h12'); applyAccent(); fitVh();
@@ -997,7 +1051,7 @@ async function loadPeer(uid) {
 }
 function renderMe() {
   const bar = $('#meBar'); if (!bar) return;
-  bar.replaceChildren(h('div', { style: 'cursor:pointer', onclick: () => openSettings('profile') }, avatar(S.me, '', false)),
+  bar.replaceChildren(h('div', { style: 'cursor:pointer', onclick: () => openSettings('profile', true) }, avatar(S.me, '', false)),
     h('div', { class: 'nm' }, h('b', {}, S.me.name, vmark(S.me)), h('small', {}, S.me.status ? S.me.status : '@' + S.me.username)),
     ibtn('users', 'Новая группа (Ctrl+N)', openNewGroup));
 }
@@ -1077,6 +1131,7 @@ function renderList() {
   if (!q || q.length < 2) {
     const sv = S.chats.find(isSaved);
     if (S.flt === 'all') rows.push(rowEl({ uid: 'saved', name: '★', color: '#2f6bff' }, sv && sv.lastMsg ? safeText(sv.lastMsg) : 'Заметки, файлы и ссылки для себя', sv && sv.lastMsg ? fmtTime(sv.lastMsg.ts) : '', 0, false, openSaved, S.active && chatOf(S.active) && isSaved(chatOf(S.active)), 'Избранное'));
+    if (S.flt === 'all') { loadNews(); const n = NEWS[0]; rows.push(rowEl({ uid: 'news', name: 'M', color: '#6b4cff' }, n ? n.title : 'Что нового в обновлениях', '', n && localStorage.getItem('mc_news') !== n.version ? 1 : 0, false, openNews, false, 'MinoChat | Новости')); }
     if (S.flt === 'all') rows.push(rowEl({ uid: 'bots', name: '🤖', color: '#7c5cff' }, 'Погода, курсы валют, переводчик, игры, заметки…', '', 0, false, openBotCatalog, false, 'Каталог ботов'));
     if (S.flt === 'all' && !isNativeApp()) rows.push(rowEl({ uid: 'inst', name: '📲', color: '#2f6bff' }, 'Для Windows и Android', '', 0, false, openInstallDialog, false, 'Установить приложение'));
   }
@@ -1429,11 +1484,27 @@ function renderMsgs() {
     out.push(msgEl(m, me, peerRead, grp, q));
   }
   if (!all.length && !q) out.push(h('div', { class: 'empty' }, 'Сообщений пока нет. Напишите первым 👋'));
-  box.replaceChildren(...out);
+  patchMsgs(box, out);
   const dv = $('#divn');
   if (dv && !S.divDone && !q) { S.divDone = true; dv.scrollIntoView({ block: 'start' }); }
   else if (near && !q) box.scrollTop = box.scrollHeight;
   onMsgScroll();
+}
+// меняем только то, что изменилось: старые картинки и голосовые не перезагружаются
+function patchMsgs(box, out) {
+  const key = (n) => n.id || n.outerHTML, old = new Map([...box.children].map((n) => [key(n), n]));
+  const firstLoad = !box.querySelector('[id^=m_]');
+  const next = out.map((n) => {
+    n._sig = n.outerHTML;
+    const o = old.get(n.id || n._sig);
+    if (o && (o._sig || o.outerHTML) === n._sig) return o;
+    if (o) n.querySelectorAll('img').forEach((img) => { const same = [...o.querySelectorAll('img')].find((x) => x.getAttribute('src') === img.getAttribute('src')); if (same) img.replaceWith(same); });
+    else if (!firstLoad) n.classList.add('fresh');
+    return n;
+  });
+  const keep = new Set(next);
+  [...box.children].forEach((n) => { if (!keep.has(n)) n.remove(); });
+  next.forEach((n, i) => { if (box.children[i] !== n) box.insertBefore(n, box.children[i] || null); });
 }
 function pollEl(m, me) {
   const opts = (m.poll && m.poll.opts) || [], votes = m.votes || {}, total = Object.keys(votes).length, mine = votes[me];
@@ -2544,15 +2615,112 @@ function renderContacts() {
   });
   list.replaceChildren(...rows);
 }
+function dockSheet(m, name) {
+  const side = document.querySelector('.side'), nav = $('#tabs');
+  if (!side || !nav || !nav.offsetHeight) return;
+  document.querySelectorAll('.modal.docked').forEach((x) => x.remove());
+  m.classList.add('docked'); S.sheet = name;
+  const fit = () => { const a = side.getBoundingClientRect(), n = nav.getBoundingClientRect(); Object.assign(m.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: (n.top - a.top - 6) + 'px' }); };
+  fit(); addEventListener('resize', fit);
+  new MutationObserver((_, o) => { if (m.isConnected) return; o.disconnect(); removeEventListener('resize', fit); if (!document.querySelector('.modal.docked')) { S.sheet = ''; renderTabs(); } }).observe(document.body, { childList: true });
+  renderTabs();
+}
+const NEWS_BASE = 'https://speeky-a0653.web.app/news/';
+let NEWS = [], newsAt = 0;
+let newsAdmin = false;
+async function loadNews(force) {
+  if (!force && Date.now() - newsAt < 60000) return;
+  newsAt = Date.now();
+  let posts = [], files = [];
+  try { posts = (await db.collection('news').orderBy('ts', 'desc').limit(30).get()).docs.map((d) => { const v = d.data(); return { id: d.id, version: d.id, title: v.title, items: v.items || [], img: v.img, date: new Date(v.ts).toLocaleString('ru-RU') }; }); } catch (e) {}
+  try { files = (await (await fetch(NEWS_BASE + 'news.json?t=' + newsAt, { cache: 'no-store' })).json()).posts || []; } catch (e) {}
+  NEWS = posts.concat(files); renderList();
+}
+async function openNews() {
+  try { newsAdmin = (await db.collection('admins').doc(S.user.uid).get()).exists; } catch (e) { newsAdmin = false; }
+  await loadNews(true);
+  if (NEWS[0]) localStorage.setItem('mc_news', NEWS[0].version);
+  const postEl = (n) => h('div', { class: 'post' },
+    h('b', {}, n.title), h('small', {}, [n.id ? '' : n.version, n.date].filter(Boolean).join(' · ')),
+    h('ul', {}, ...(n.items || []).map((t) => h('li', {}, t))),
+    h('div', { class: 'shots' }, ...(n.img ? [n.img] : (n.images || []).map((f) => NEWS_BASE + f)).map((u) => h('img', { src: u, loading: 'lazy', alt: 'Скриншот обновления' }))),
+    newsAdmin && n.id ? h('button', { class: 'btn ghost', onclick: async () => { if (!confirm('Удалить пост?')) return; await db.collection('news').doc(n.id).delete(); await loadNews(true); openNews(); } }, 'Удалить') : '');
+  const box = [h('button', { class: 'btn ghost', style: 'width:auto;align-self:flex-start;margin:0', onclick: (e) => e.target.closest('.modal').remove() }, '‹ Назад'), h('h1', { class: 'brand', style: 'font-size:22px' }, 'MinoChat | Новости'), h('div', { class: 'feed' }, ...(NEWS.length ? NEWS.map(postEl) : [h('p', { class: 'tag' }, 'Пока нет записей')]))];
+  if (newsAdmin) {
+    const text = h('textarea', { class: 'inp', rows: 3, placeholder: 'Первая строка — заголовок, дальше пункты' }), file = h('input', { type: 'file', accept: 'image/*' }), msg = h('div', { class: 'hint' });
+    const send = h('button', { class: 'btn', onclick: async () => {
+      const lines = text.value.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) { msg.textContent = 'Напишите текст'; return; }
+      send.disabled = true; msg.textContent = 'Публикуем…';
+      try {
+        const img = file.files[0] ? await shrinkImage(file.files[0]) : '';
+        await db.collection('news').add({ title: lines[0], items: lines.slice(1), img, ts: Date.now() });
+        await loadNews(true); openNews();
+      } catch (e) { msg.textContent = 'Не удалось опубликовать: ' + (e.code || e.message); send.disabled = false; }
+    } }, 'Опубликовать');
+    box.push(h('div', { class: 'compose' }, text, file, msg, send));
+  }
+  const m = modal(box);
+  m.classList.add('news'); dockSheet(m, 'chats'); renderList();
+}
+const TAB_MUSIC = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+const AUDIUS = 'https://api.audius.co/v1/tracks';
+const MUS = { audio: new Audio(), list: [], i: -1, q: '' };
+function playTrack(i) {
+  const t = MUS.list[i]; if (!t) return;
+  MUS.i = i; MUS.audio.src = AUDIUS + '/' + t.id + '/stream?app_name=MinoChat';
+  MUS.audio.play().catch(() => {}); if (MUS.draw) MUS.draw();
+}
+MUS.audio.onended = () => playTrack(MUS.i + 1);
+MUS.audio.onplay = MUS.audio.onpause = () => { if (MUS.draw) MUS.draw(); };
+function embedFor(link) {
+  let u; try { u = new URL(link); } catch (e) { return ''; }
+  const host = u.hostname.replace(/^www\./, '');
+  const yt = host === 'youtu.be' ? u.pathname.slice(1) : /(^|\.)youtube\.com$/.test(host) ? u.searchParams.get('v') : '';
+  if (yt && /^[\w-]{11}$/.test(yt)) return 'https://www.youtube-nocookie.com/embed/' + yt;
+  if (host === 'open.spotify.com') { const m = u.pathname.match(/\/(track|album|playlist)\/(\w+)/); return m ? 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] : ''; }
+  if (host === 'soundcloud.com') return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com' + u.pathname);
+  return '';
+}
+function openMusic() {
+  const feed = h('div', { class: 'feed' }), bar = h('div', { class: 'now' }), ext = h('div', { class: 'ext' });
+  const q = h('input', { class: 'inp', type: 'search', placeholder: 'Песня, артист или ссылка', value: MUS.q });
+  const draw = () => {
+    feed.replaceChildren(...MUS.list.map((t, i) => h('button', { class: 'trk' + (i === MUS.i ? ' on' : ''), onclick: () => playTrack(i) },
+      h('img', { src: (t.artwork || {})['150x150'] || 'favicon.png', alt: '' }), h('span', {}, h('b', {}, t.title), h('small', {}, t.user.name)))));
+    const t = MUS.list[MUS.i];
+    bar.replaceChildren(...(t ? [h('span', {}, t.title), h('button', { class: 'ib', onclick: () => playTrack(MUS.i - 1) }, '⏮'),
+      h('button', { class: 'ib', onclick: () => (MUS.audio.paused ? MUS.audio.play() : MUS.audio.pause()) }, MUS.audio.paused ? '▶' : '⏸'),
+      h('button', { class: 'ib', onclick: () => playTrack(MUS.i + 1) }, '⏭')] : []));
+  };
+  const find = async () => {
+    const v = q.value.trim(); if (!v) return;
+    MUS.q = v; const src = embedFor(v);
+    if (src) { MUS.audio.pause(); ext.replaceChildren(h('iframe', { src, allow: 'autoplay; encrypted-media', allowfullscreen: true })); return; }
+    const e = encodeURIComponent(v);
+    ext.replaceChildren(h('small', {}, 'Нет нужной песни? Найдите, скопируйте ссылку и вставьте в поиск: '),
+      ...[['YT Music', 'https://music.youtube.com/search?q=' + e], ['Spotify', 'https://open.spotify.com/search/' + e], ['SoundCloud', 'https://soundcloud.com/search?q=' + e]].map(([n, url]) => h('button', { class: 'ib link', onclick: () => open(url, '_blank') }, n)));
+    feed.replaceChildren(h('p', { class: 'tag' }, 'Ищем…'));
+    try {
+      MUS.list = (await (await fetch(AUDIUS + '/search?app_name=MinoChat&query=' + e)).json()).data || []; MUS.i = -1; draw();
+      if (!MUS.list.length) feed.replaceChildren(h('p', { class: 'tag' }, 'Ничего не найдено'));
+    } catch (err) { feed.replaceChildren(h('p', { class: 'tag' }, 'Не удалось выполнить поиск')); }
+  };
+  q.onkeydown = (ev) => { if (ev.key === 'Enter') find(); };
+  MUS.draw = draw;
+  const m = modal([h('h1', { class: 'brand', style: 'font-size:22px' }, 'Музыка'), h('div', { class: 'srch' }, q, h('button', { class: 'btn', onclick: find }, 'Найти')), ext, feed, bar]);
+  m.classList.add('news', 'music'); dockSheet(m, 'music'); draw();
+}
 function renderTabs() {
   const t = $('#tabs'); if (!t) return;
   const un = S.chats.reduce((a, c) => a + (muted(c.id) ? 0 : unreadOf(c)), 0), mc = missedCount();
-  const mk = (id, icon, label, badge, fn) => { const b = h('button', { class: 'nbtn' + (S.tab === id ? ' on' : ''), onclick: fn }); b.innerHTML = icon; b.append(h('span', {}, label)); if (badge) b.append(h('i', { class: 'nbb' }, badge > 99 ? '99+' : badge)); return b; };
-  const ti = ['chats', 'contacts', 'calls', 'profile', 'set'].indexOf(S.tab); t.style.setProperty('--ti', ti < 0 ? 0 : ti); t.classList.toggle('nopill', ti < 0 || ti > 2);
+  const mk = (id, icon, label, badge, fn) => { const b = h('button', { class: 'nbtn' + ((S.sheet || S.tab) === id ? ' on' : ''), onclick: fn }); b.innerHTML = icon; b.append(h('span', {}, label)); if (badge) b.append(h('i', { class: 'nbb' }, badge > 99 ? '99+' : badge)); return b; };
+  const ti = ['chats', 'contacts', 'calls', 'profile', 'set'].indexOf(S.sheet || S.tab); t.style.setProperty('--ti', ti < 0 ? 0 : ti); t.classList.toggle('nopill', ti < 0 || ti > 2);
   if (!t.__gl) { t.__gl = 1; glassNav(t); }
-  t.replaceChildren(mk('chats', TAB_CHAT, 'Чаты', un, () => setTab('chats')), mk('contacts', TAB_USERS, 'Контакты', 0, () => setTab('contacts')), mk('calls', ICON.phone, 'Звонки', mc, () => setTab('calls')), mk('profile', TAB_USER, 'Профиль', 0, () => openSettings('profile', true)), mk('set', ICON.gear, 'Настройки', 0, () => openSettings(undefined, true)));
+  t.replaceChildren(mk('chats', TAB_CHAT, 'Чаты', un, () => setTab('chats')), mk('contacts', TAB_USERS, 'Контакты', 0, () => setTab('contacts')), mk('calls', ICON.phone, 'Звонки', mc, () => setTab('calls')), mk('music', TAB_MUSIC, 'Музыка', 0, openMusic), mk('profile', TAB_USER, 'Профиль', 0, () => openSettings('profile', true)), mk('set', ICON.gear, 'Настройки', 0, () => openSettings(undefined, true)));
 }
 function setTab(t) {
+  document.querySelectorAll('.modal.docked').forEach((x) => x.remove()); S.sheet = '';
   S.tab = t; const app = $('#app'); if (app) app.dataset.tab = t;
   if (t === 'calls') cfg.set('callsSeen', Date.now());
   renderTabs(); renderList();
@@ -3345,7 +3513,7 @@ async function checkUpdate() {
 
 
 /* ---------- режим разработчика ---------- */
-const DEV_HASH = '35b6422b480dc12bf632c8ab2b4a9bf7f102889e029721b01939f5e8ed5f5bdb';
+const DEV_HASH = '123b345b8472ca92ef4d44ea9b046117230a1ab704db1618b25084ac1b042b6e';
 async function devHash(pw) { return sha('minochat-dev:' + pw); }
 function devUnlockBox(close) {
   const pw = h('input', { class: 'inp', type: 'password', placeholder: 'Пароль разработчика', autocomplete: 'off' }), msg = h('div', { class: 'hint' });
@@ -3493,13 +3661,21 @@ function schedStart() {
 }
 
 /* ---------- push (Android, FCM через Cloudflare Worker) ---------- */
-const PUSH_URL = 'https://minochat-push.fsociety-bot267.workers.dev';
+let PUSH_URL = '';
+async function pushUrl() {
+  if (PUSH_URL) return PUSH_URL;
+  const r = await fetch('https://speeky-a0653.web.app/push.json?t=' + Date.now(), { cache: 'no-store' });
+  PUSH_URL = (await r.json()).url || '';
+  return PUSH_URL;
+}
 async function pushCall(path, body) {
   try {
     if (!S.user || !S.user.getIdToken) return false;
-    const t = await S.user.getIdToken();
-    const r = await fetch(PUSH_URL + path, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t }, body: JSON.stringify(body) });
-    return r.ok;
+    const url = await pushUrl(); if (!url) return false;
+    const idToken = await S.user.getIdToken();
+    // text/plain: Apps Script не принимает предварительные CORS-запросы
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(Object.assign({ path, idToken }, body)), keepalive: true });
+    return (await r.json()).ok === true;
   } catch (e) { return false; }
 }
 const pushNotify = (b) => { pushCall('/notify', b); };
@@ -3508,7 +3684,7 @@ function pushRegister(n) {
   if (!window.mcPushToken || !S.user) return;
   const tk = window.mcPushToken();
   if (!tk) { if (n < 20) setTimeout(() => pushRegister(n + 1), 3000); return; }
-  const key = 'mc_pt_' + S.user.uid; let old = ''; try { old = localStorage.getItem(key) || ''; } catch (e) { /* ignore */ }
+  const key = 'mc_pt2_' + S.user.uid; let old = ''; try { old = localStorage.getItem(key) || ''; } catch (e) { /* ignore */ }
   if (old === tk) return;
   pushCall('/register', { token: tk }).then((ok) => { if (ok) { try { localStorage.setItem(key, tk); } catch (e) { /* ignore */ } } else if (n < 5) setTimeout(() => pushRegister(n + 1), 8000); });
 }
@@ -3553,8 +3729,9 @@ function openSettings(tab, full) {
   const body = h('div', { class: 'body' }), nav = h('div', { class: 'nav' });
   const wrap = h('div', { class: 'card setm' + (full ? ' full' : '') + (MAXUI ? ' mx' : '') }, nav, body);
   const m = h('div', { class: 'modal' + (full ? ' full' : ''), onclick: (e) => { if (!full && e.target === m) m.remove(); } }, wrap); document.body.append(m);
+  if (full) dockSheet(m, tab === 'profile' ? 'profile' : 'set');
   const T = [['profile', '👤 Профиль'], ['look', '🎨 Оформление'], ['chat', '💬 Чаты'], ['notif', '🔔 Уведомления'], ['privacy', '🔒 Приватность'], ['acc', '👥 Аккаунты'], ['data', '💾 Данные'], ['about', 'ℹ️ О MinoChat']];
-  const set = (k, v, re) => { cfg.set(k, v); if (['theme', 'ui', 'acc', 'accCustom', 'wall', 'fs', 'bub', 'compact', 'anim', 'h12', 'glass', 'glassBlur', 'glassAlpha'].includes(k)) applyTheme(); if (re) re(); };
+  const set = (k, v, re) => { cfg.set(k, v); if (['m3', 'theme', 'ui', 'acc', 'accCustom', 'wall', 'fs', 'bub', 'compact', 'anim', 'h12', 'glass', 'glassBlur', 'glassAlpha'].includes(k)) applyTheme(); if (re) re(); };
   const rl = (t, sub, ctl) => h('div', { class: 'rl' }, h('span', {}, t, sub ? h('small', {}, sub) : null), ctl);
   const tog = (k, t, sub, after) => rl(t, sub, h('input', { type: 'checkbox', checked: cfg.get(k) ? '' : null, onchange: (e) => { set(k, e.target.checked); after && after(e.target.checked); } }));
   const sel = (k, t, opts, sub, after) => rl(t, sub, h('select', { onchange: (e) => { set(k, e.target.value); after && after(); } }, opts.map(([v, l]) => h('option', { value: v, selected: String(cfg.get(k)) === v ? '' : null }, l))));
@@ -3615,6 +3792,7 @@ function openSettings(tab, full) {
         h('button', { class: 'btn ghost', onclick: () => { m.remove(); openPacks(); } }, '🎨 Мои наборы стикеров'));
     } else if (tab === 'look') {
       out.push(h('h2', {}, 'Оформление'),
+        tog('m3', 'Material You 3', 'Цвета от выбранного акцента, крупные скругления'),
         sel('ui', 'Стиль', [['max', 'Новый (как в MAX)'], ['classic', 'Классический (неон)']]),
         sel('theme', 'Тема', [['dark', 'Тёмная'], ['light', 'Светлая'], ['amoled', 'AMOLED (чёрная)'], ['auto', 'Как в системе'], ['night', 'Ночью тёмная (21:00–07:00)']]),
         h('div', { class: 'sect', style: 'margin-left:0' }, 'Цветовая схема'),
