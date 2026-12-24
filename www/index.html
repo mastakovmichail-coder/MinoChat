@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
-<meta name="ui-version" content="6.3.0">
+<meta name="ui-version" content="6.5.0">
 <link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -2447,13 +2447,27 @@ async function inviteRevoke(c) {
   if (c.inviteCode) { try { await db.collection('invites').doc(c.inviteCode).delete(); } catch { /* ignore */ } }
   await db.collection('chats').doc(c.id).update({ inviteCode: FV().delete() });
 }
-function showQR(url, title) {
+async function shareLink(url) {
+  const data = { title: 'MinoChat', text: 'Напиши мне в MinoChat', url };
+  const P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+  try {
+    if (P) return await P.share(data);
+    if (navigator.share) return await navigator.share(data);
+  } catch (e) { if (/cancel|abort/i.test(String(e && (e.name + e.message)))) return; }
+  copyText(url);
+}
+function showInvite() {
+  // всегда адрес сайта: внутри APK location.origin равен localhost
+  const url = 'https://speeky-a0653.web.app/?u=' + S.me.username;
+  showQR(url, '@' + S.me.username, true);
+}
+function showQR(url, title, profile) {
   let svg = '';
   try { const q = qrcode(0, 'M'); q.addData(url); q.make(); svg = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { return toast('Не удалось создать QR-код'); }
   const box = h('div', { style: 'text-align:center;padding:8px 4px' }, h('h2', {}, 'QR-код приглашения'), h('p', { class: 'tag' }, title || ''));
   const img = h('div', { style: 'background:#fff;border-radius:16px;padding:12px;width:min(300px,80vw);margin:12px auto' }); img.innerHTML = svg;
   const sv = img.querySelector('svg'); if (sv) { sv.setAttribute('width', '100%'); sv.setAttribute('height', 'auto'); sv.style.display = 'block'; }
-  box.append(img, h('p', { class: 'hint' }, 'Покажите этот код другу: он наведёт камеру телефона и вступит в чат.'), h('button', { class: 'btn ghost', onclick: () => copyText(url) }, '📋 Копировать ссылку'));
+  box.append(img, h('p', { class: 'hint' }, profile ? 'Друг наведёт камеру на код и откроет чат с вами.' : 'Покажите этот код другу: он наведёт камеру телефона и вступит в чат.'), h('p', { class: 'hint', style: 'word-break:break-all;user-select:all' }, url), h('button', { class: 'btn', onclick: () => shareLink(url) }, 'Поделиться'), h('button', { class: 'btn ghost', onclick: () => copyText(url) }, '📋 Копировать ссылку'));
   modal(box);
 }
 function inviteBlock(c) {
@@ -2682,11 +2696,24 @@ function embedFor(link) {
   if (host === 'soundcloud.com') return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com' + u.pathname);
   return '';
 }
+let ytKey = null;
+const ytCache = {};
+async function ytSearch(v) {
+  if (ytKey === null) {
+    try { ytKey = (await (await fetch('https://speeky-a0653.web.app/music.json?t=' + Date.now())).json()).youtubeKey || ''; } catch (e) { return null; }
+  }
+  if (!ytKey) return null;
+  if (ytCache[v]) return ytCache[v];
+  const r = await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=15&q=' + encodeURIComponent(v) + '&key=' + ytKey);
+  if (!r.ok) return null;
+  const plain = (t) => new DOMParser().parseFromString(t, 'text/html').documentElement.textContent;
+  return (ytCache[v] = (await r.json()).items.map((x) => ({ yt: x.id.videoId, title: plain(x.snippet.title), user: { name: plain(x.snippet.channelTitle) }, artwork: { '150x150': x.snippet.thumbnails.default.url } })));
+}
 function openMusic() {
   const feed = h('div', { class: 'feed' }), bar = h('div', { class: 'now' }), ext = h('div', { class: 'ext' });
   const q = h('input', { class: 'inp', type: 'search', placeholder: 'Песня, артист или ссылка', value: MUS.q });
   const draw = () => {
-    feed.replaceChildren(...MUS.list.map((t, i) => h('button', { class: 'trk' + (i === MUS.i ? ' on' : ''), onclick: () => playTrack(i) },
+    feed.replaceChildren(...MUS.list.map((t, i) => h('button', { class: 'trk' + (i === MUS.i ? ' on' : ''), onclick: () => { if (!t.yt) { ext.replaceChildren(); playTrack(i); return; } MUS.audio.pause(); MUS.i = -1; draw(); ext.replaceChildren(h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + t.yt + '?autoplay=1&playsinline=1', allow: 'autoplay; encrypted-media', allowfullscreen: true })); } },
       h('img', { src: (t.artwork || {})['150x150'] || 'favicon.png', alt: '' }), h('span', {}, h('b', {}, t.title), h('small', {}, t.user.name)))));
     const t = MUS.list[MUS.i];
     bar.replaceChildren(...(t ? [h('span', {}, t.title), h('button', { class: 'ib', onclick: () => playTrack(MUS.i - 1) }, '⏮'),
@@ -2702,7 +2729,7 @@ function openMusic() {
       ...[['YT Music', 'https://music.youtube.com/search?q=' + e], ['Spotify', 'https://open.spotify.com/search/' + e], ['SoundCloud', 'https://soundcloud.com/search?q=' + e]].map(([n, url]) => h('button', { class: 'ib link', onclick: () => open(url, '_blank') }, n)));
     feed.replaceChildren(h('p', { class: 'tag' }, 'Ищем…'));
     try {
-      MUS.list = (await (await fetch(AUDIUS + '/search?app_name=MinoChat&query=' + e)).json()).data || []; MUS.i = -1; draw();
+      MUS.list = (await ytSearch(v)) || (await (await fetch(AUDIUS + '/search?app_name=MinoChat&query=' + e)).json()).data || []; MUS.i = -1; draw();
       if (!MUS.list.length) feed.replaceChildren(h('p', { class: 'tag' }, 'Ничего не найдено'));
     } catch (err) { feed.replaceChildren(h('p', { class: 'tag' }, 'Не удалось выполнить поиск')); }
   };
@@ -3749,7 +3776,7 @@ function openSettings(tab, full) {
       const go = (k) => () => { tab = k; render(); };
       const pc = h('button', { class: 'mxprof', onclick: go('profile') }, avatar(S.me, ''), h('span', { class: 'mxt' }, h('b', {}, S.me.name), h('small', {}, S.me.status || ('@' + S.me.username))));
       out.push(pc,
-        h('div', { class: 'mxgrp' }, row('invite', 'Пригласить друзей', () => copyText(location.origin + location.pathname + '?u=' + S.me.username), 'Скопировать ссылку на мой профиль'),
+        h('div', { class: 'mxgrp' }, row('invite', 'Пригласить друзей', () => showInvite(), 'QR-код и ссылка на мой профиль'),
           !isNativeApp() ? row('install', 'Установить приложение', () => openInstallDialog()) : null,
           row('store', 'MinoStore', () => window.open(STORE_URL, '_blank'), 'Все наши приложения и проекты')),
         h('div', { class: 'mxgrp' }, row('notif', 'Уведомления и звук', go('notif')), row('privacy', 'Приватность и безопасность', go('privacy')), row('chat', 'Чаты и сообщения', go('chat')), row('acc', 'Аккаунты', go('acc'))),
